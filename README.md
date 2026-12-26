@@ -49,6 +49,7 @@ Kutubxona va bog‘liqliklar yo‘q. Istalgan statik hostingda ishlaydi.
 | Platforma bo‘limlari (JSON-LD, llms.txt va JS’siz matnga ham tushadi) | `var TOUR` |
 | 3D shahar suhbatlari | `var FOLK` (`x`, `y` — xaritadagi joy, foizda) |
 | Kakadu Rush mini-o‘yini so‘zlari | `var RUSH` |
+| IELTS 9: band namunalari / Speaking kartalari / kalkulyator maqsadlari | `var BANDS`, `var CUES`, `var GOALS` |
 | Writing namunasi / maqolalar / Kakadu AI / Telegram bot | `var ESSAY`, `var READ`, `var ASK`, `var TG` |
 | Matnlar va tarjimalar | `var T = { kalit: [uz, ru, en] }` |
 | Tariflar | `var PLANS` |
