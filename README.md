@@ -26,6 +26,7 @@ tools/topics.mjs         qo‘llanma sahifalari matni (3 tilda) — yangi maqola
 src/guide.css            qo‘llanma sahifalari dizayni (yorug‘ va qorong‘i rejim)
 tools/make-images.mjs    ikonkalar va OG rasmlarni yaratadi (Playwright kerak)
 index.html, ru/, en/     tayyor sahifalar (build natijasi, tahrir qilinmaydi)
+assets/platform/         platformadan olingan rasmlar (3D shahar xaritasi, personajlar, poyga, o‘yin muqovalari)
 assets/                  logotip, favicon, ilova ikonkalari, OG rasmlar
 robots.txt, sitemap.xml  qidiruv tizimlari uchun
 site.webmanifest         telefon ekraniga o‘rnatish (PWA) ma’lumotlari
@@ -44,7 +45,11 @@ Kutubxona va bog‘liqliklar yo‘q. Istalgan statik hostingda ishlaydi.
 
 | Nima | `src/template.html` ichida |
 |---|---|
-| Platforma (ikkinchi sayt) havolasi | `var PLATFORM_URL = "#";` |
+| Platforma (ikkinchi sayt) havolasi | `var PLATFORM_URL` — til avtomatik qo‘yiladi; aniq bo‘limga: havolada `data-to="/world"` |
+| Platforma bo‘limlari (JSON-LD, llms.txt va JS’siz matnga ham tushadi) | `var TOUR` |
+| 3D shahar suhbatlari | `var FOLK` (`x`, `y` — xaritadagi joy, foizda) |
+| Kakadu Rush mini-o‘yini so‘zlari | `var RUSH` |
+| Writing namunasi / maqolalar / Kakadu AI / Telegram bot | `var ESSAY`, `var READ`, `var ASK`, `var TG` |
 | Matnlar va tarjimalar | `var T = { kalit: [uz, ru, en] }` |
 | Tariflar | `var PLANS` |
 | FAQ (JSON-LD ga ham avtomatik tushadi) | `var FAQ` |
