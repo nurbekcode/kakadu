@@ -28,7 +28,7 @@
   --gut-l:max(20px, env(safe-area-inset-left, 0px));
   --gut-r:max(20px, env(safe-area-inset-right, 0px));
   --shadow:0 18px 50px -18px rgba(7,24,39,.28);
-  --surface:#FFFFFF; --nav-bg:rgba(255,255,255,.86); --glass:rgba(255,255,255,.7);
+  --surface:#FFFFFF; --nav-bg:rgba(255,255,255,.95); --glass:rgba(255,255,255,.7);
   --on-accent:#071827; --inv-bg:#071827; --inv-fg:#E8F6F4;
   --tint-coral:#FFE6DE; --tint-lagoon:#F1FBF9; --tint-ok:#E2F7F3; --tint-no:#FFF0EB; --tint-sky:#E4EEF6;
   --line-warm:#F3E2CF; --line-gold:#F6D581; --line-sky:#CFE0EE; --gold-off:#E6C98A;
@@ -40,17 +40,16 @@
   --navy:#0D2337; --navy-2:#081827; --navy-3:#163049;
   --ink:#E6F2F1; --ink-2:#AFC5D0; --ink-3:#8FA8B6; --line:#1C3448; --line-dark:#23405A;
   --gold-soft:#3A2E12; --lagoon-soft:#12443F;
-  --nav-bg:rgba(6,17,27,.84); --glass:rgba(14,32,49,.72);
+  --nav-bg:rgba(6,17,27,.93); --glass:rgba(14,32,49,.72);
   --inv-bg:#E8F6F4; --inv-fg:#071827;
   --tint-coral:#3A1D16; --tint-lagoon:#0F2E2C; --tint-ok:#0F3B37; --tint-no:#3B1D15; --tint-sky:#12263A;
   --line-warm:#22313D; --line-gold:#4A3A16; --line-sky:#1E3A52; --gold-off:#6B5A2E;
   --shadow:0 18px 50px -18px rgba(0,0,0,.6);
 }
 :root[data-theme="dark"] .hero{background:radial-gradient(1200px 600px at 75% 30%,rgba(25,194,176,.10),transparent 60%),var(--foam)}
-:root[data-theme="dark"] .c-ai,:root[data-theme="dark"] .plan.pop{border-color:var(--line-dark)}
+:root[data-theme="dark"] .plan.pop{border-color:var(--line-dark)}
 :root[data-theme="dark"] .band.dark{background:var(--navy);border-block:1px solid var(--line)}
 :root[data-theme="dark"] .bub{border:1px solid var(--line)}
-:root[data-theme="dark"] .card:hover{box-shadow:0 18px 50px -18px rgba(25,194,176,.18)}
 :root[data-theme="dark"] img,:root[data-theme="dark"] .bird{filter:none}
 .theme-btn{border:0;background:var(--foam);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
 .theme-btn:hover{background:var(--line)}
@@ -75,12 +74,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .band.dark{background:var(--navy);color:var(--on-dark)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
 .eyebrow::before{content:"";width:22px;height:8px;border-radius:8px;background:var(--gold)}
-.dark .eyebrow{color:var(--lagoon)}
+.dark .eyebrow,:root[data-theme="dark"] .eyebrow{color:var(--lagoon)}
+:root[data-theme="dark"] .world .eyebrow{color:#FFE3A1}
 .lead{font-size:clamp(16px,1.35vw,18.5px);color:var(--ink-2);max-width:62ch}
 .dark .lead{color:var(--on-dark-2)}
 .head{display:flex;flex-direction:column;gap:18px;margin-bottom:clamp(36px,5vw,64px);max-width:860px}
 .head.split{max-width:none;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
-.head.split > div:not(.bill){display:flex;flex-direction:column;gap:18px;max-width:760px;min-width:0}
+.head.split > div:not(.bill){display:flex;flex-direction:column;gap:18px;max-width:760px;min-width:0;flex:1 1 460px}
 .hand{font-family:var(--f-hand);font-weight:700}
 .ic{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;flex:none}
 
@@ -121,6 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .mnav .btn{display:inline-flex;align-self:flex-start;margin-top:12px}
 }
 @media (max-width:420px){.logo b{font-size:20px}.logo .mk{width:34px;height:34px}.langs button{padding:6px 8px}}
+@media (max-width:480px){.nav .wrap{gap:8px;height:64px}.logo{gap:7px}.langs{padding:3px}.langs button{padding:7px 7px;letter-spacing:.02em}.theme-btn,.burger{width:40px;height:40px;flex:none}}
 
 /* Hero */
 .hero{background:var(--foam);padding-block:clamp(40px,6vw,84px) clamp(56px,7vw,100px);position:relative;overflow:clip}
@@ -186,41 +187,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pain-art .say{top:-6%}
 @media (max-width:860px){.pain{grid-template-columns:minmax(0,1fr)}.pain-art{max-width:300px;order:-1}}
 
-/* Bento features */
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;min-width:0;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card p{color:var(--ink-2);font-size:15.5px}
-.card .ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--foam);color:var(--teal);margin-bottom:6px}
-.c-ai{grid-column:span 6;grid-row:span 2;background:var(--navy);color:var(--on-dark);border-color:var(--on-accent);padding:34px}
-.c-ai p{color:var(--on-dark-2)} .c-ai .ico{background:var(--navy-3);color:var(--lagoon)}
-.c-ai .m{width:min(78%,330px);margin:auto auto -40px}
-.c-live{grid-column:span 6;background:var(--sand);border-color:var(--line-warm)}
-.c-speak{grid-column:span 6}
-.c-1{grid-column:span 3}.c-2{grid-column:span 4}
-.c-gold{background:var(--gold-soft);border-color:var(--line-gold)}
-.c-gold .ico{background:var(--surface);color:var(--gold-d)}
-@media (max-width:1000px){.c-ai,.c-live,.c-speak{grid-column:span 12}.c-1{grid-column:span 6}.c-2{grid-column:span 6}.c-ai{grid-row:auto}}
-@media (max-width:600px){.c-1,.c-2{grid-column:span 12}}
-.timer{display:flex;align-items:center;gap:18px;margin-top:8px;flex-wrap:wrap}
-.timer .clock{font-family:var(--f-display);font-weight:700;font-size:44px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.avs{display:flex}
-.avs span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;border:3px solid var(--sand);margin-left:-10px;color:var(--on-accent)}
-.avs span:first-child{margin-left:0}
+/* Cards */
 .bars{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .bar{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:12px;align-items:center;font-weight:700;font-size:14px}
 .bar .t{height:10px;border-radius:10px;background:var(--foam);overflow:hidden}
 .bar .t i{display:block;height:100%;width:var(--v);border-radius:10px;background:var(--teal);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .js .bars:not(.in) .t i{transform:scaleX(.0001)}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
-.write-demo{background:var(--foam);border-radius:var(--r-sm);padding:14px 16px;font-size:15px;line-height:1.7;font-weight:600}
-.write-demo s{color:var(--coral-d)} .write-demo ins{text-decoration:none;background:var(--lagoon-soft);border-radius:6px;padding:0 5px}
-.mini-word{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.mini-word b{font-family:var(--f-display);font-size:24px}
-.mini-word span{color:var(--ink-3);font-size:14px}
-.flames{display:flex;gap:6px;margin-top:4px}
-.flames span{width:30px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--surface);color:var(--gold-d)}
-.flames span.off{color:var(--gold-off);background:var(--glass)}
 
 /* Demo */
 .demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -370,12 +343,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .out b{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,2.6vw,34px);color:var(--lagoon);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .out span{font-size:13.5px;color:var(--on-dark-2);font-weight:600}
 @media (max-width:520px){.out{grid-template-columns:minmax(0,1fr)}}
-.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.lb li{display:grid;grid-template-columns:28px 38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--navy-3);font-weight:700}
-.lb li.you{background:var(--lagoon);color:var(--on-accent)}
-.lb .n{font-family:var(--f-display);font-size:14px;color:var(--on-dark-2)} .lb li.you .n{color:var(--on-accent)}
-.lb .a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--on-accent)}
-.lb .p{font-variant-numeric:tabular-nums}
 .tagline-s{font-size:12.5px;color:var(--on-dark-2);font-weight:600}
 .badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .badge{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:700;font-size:13px;color:var(--on-dark-2)}
@@ -488,6 +455,283 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
 .foot-cols a:hover{color:var(--gold)}
 .foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid var(--line-dark);font-size:14px}
 
+/* Anchor offset under the sticky nav */
+section[id]{scroll-margin-top:72px}
+.nav-links a.on{background:var(--foam);color:var(--ink)}
+
+/* Platform tour */
+.tour{display:grid;grid-template-columns:232px minmax(0,1fr);gap:18px;align-items:start}
+.tour-tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:96px}
+.tour-tabs button{display:flex;align-items:center;gap:12px;border:0;background:transparent;border-radius:16px;padding:13px 16px;font-weight:800;font-size:16px;text-align:left;color:var(--ink-2);transition:background .2s,color .2s,scale .16s}
+.tour-tabs button .ic{width:22px;height:22px;color:var(--teal)}
+.tour-tabs button[aria-selected="true"]{background:var(--inv-bg);color:var(--inv-fg)}
+.tour-tabs button[aria-selected="true"] .ic{color:var(--gold)}
+:root[data-theme="dark"] .tour-tabs button[aria-selected="true"] .ic{color:var(--teal)}
+.tour-tabs button:active{scale:.97}
+@media (hover:hover) and (pointer:fine){.tour-tabs button[aria-selected="false"]:hover{background:var(--surface);color:var(--ink)}}
+.tour-panel{background:var(--surface);border-radius:var(--r-lg);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:center;min-height:560px}
+.tour-panel.swap > *{animation:tourIn .42s cubic-bezier(.2,.8,.2,1) both}
+.tour-panel.swap > .tv{animation-delay:.05s}
+@keyframes tourIn{from{opacity:0;transform:translateY(14px)}}
+.tour-panel h3{font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.15}
+.tl{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column}
+.tl li{padding:13px 0;border-top:1px solid var(--line)}
+.tl b{display:block;font-weight:800;font-size:16.5px;line-height:1.35}
+.tl span{display:block;color:var(--ink-2);font-size:15px;line-height:1.5;margin-top:2px}
+.tour-go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:800;color:var(--teal);text-decoration:none}
+:root[data-theme="dark"] .tour-go,:root[data-theme="dark"] .tour-tabs button .ic{color:var(--lagoon)}
+.tour-go .ic{transition:transform .2s}
+.tour-go:hover .ic{transform:translateX(4px)}
+.tv{min-width:0;border-radius:24px;overflow:hidden;position:relative;background:var(--navy);color:var(--on-dark);min-height:400px;display:flex;flex-direction:column;justify-content:center}
+.tv.pad{padding:clamp(20px,2.4vw,30px);gap:18px}
+.tv img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tour-all .tour-block + .tour-block{margin-top:36px}
+@media (max-width:1060px){
+  .tour{grid-template-columns:minmax(0,1fr)}
+  .tour-tabs{flex-direction:row;position:static;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut-l)*-1) calc(var(--gut-r)*-1);padding-inline:var(--gut-l) var(--gut-r);scroll-snap-type:x proximity}
+  .tour-tabs::-webkit-scrollbar{display:none}
+  .tour-tabs button{flex:none;background:var(--surface);scroll-snap-align:center;padding:11px 16px;font-size:15px}
+}
+@media (max-width:860px){.tour-panel{grid-template-columns:minmax(0,1fr);min-height:0}.tv{order:-1;min-height:290px}}
+/* tour visuals */
+.v-tones{display:flex;flex-wrap:wrap;gap:8px}
+.v-tones span{border:1.5px solid var(--line-dark);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px}
+.v-tones .on{background:var(--gold);border-color:var(--gold);color:var(--on-accent)}
+.v-wave{display:flex;align-items:center;justify-content:center;gap:5px;height:96px}
+.v-wave i{width:6px;height:100%;border-radius:6px;background:var(--lagoon);transform:scaleY(var(--h));animation:vw 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
+.v-wave i:nth-child(4n){background:var(--gold)}
+@keyframes vw{to{transform:scaleY(calc(var(--h)*.35))}}
+.v-line{background:var(--navy-3);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.5}
+.v-line s{text-decoration-color:var(--coral);text-decoration-thickness:2px;color:var(--on-dark-2)}
+.v-line b{color:var(--gold)}
+.v-line small{display:block;color:var(--on-dark-2);font-size:14px;margin-top:4px}
+.v-path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.v-path li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 0;font-weight:700;position:relative}
+.v-path li::before{content:"";position:absolute;left:21px;top:50%;height:100%;width:2px;background:var(--line-dark)}
+.v-path li:last-child::before{display:none}
+.v-path i{width:44px;height:44px;border-radius:14px;background:var(--navy-3);display:grid;place-items:center;font-style:normal;position:relative;z-index:1;color:var(--on-dark-2)}
+.v-path .done i{background:var(--lagoon);color:var(--on-accent)}
+.v-path .now i{background:var(--gold);color:var(--on-accent)}
+.v-path em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--on-dark-2);font-size:14.5px}
+.v-path .done em{color:var(--lagoon)}.v-path .now em{color:var(--gold)}
+.v-pod{display:flex;align-items:center;gap:14px}
+.v-pod .pl{width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.v-pod b{display:block}.v-pod small{color:var(--on-dark-2);font-size:14px}
+.v-track{height:6px;border-radius:6px;background:var(--navy-3);overflow:hidden}
+.v-track i{display:block;height:100%;width:42%;background:var(--lagoon);border-radius:6px}
+.v-srs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.v-srs span{background:var(--navy-3);border-radius:14px;padding:14px 4px 10px;font-family:var(--f-display);font-size:19px;line-height:1.2}
+.v-srs small{display:block;font:600 12.5px/1.3 var(--f-body);color:var(--on-dark-2)}
+.v-srs .on{background:var(--lagoon);color:var(--on-accent)}.v-srs .on small{color:var(--on-accent)}
+.v-exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800}
+.v-exam-top .cl{font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.v-exam-q{background:#FFFFFF;color:#071827;border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.75}
+.v-exam-q u{text-decoration:none;border:2px solid #0F7F76;border-radius:8px;padding:1px 10px;font-weight:800;color:#0F7F76}
+.v-exam-q u.e{padding-inline:26px;border-color:#B8CBD6}
+.v-pal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.v-pal i{font-style:normal;aspect-ratio:1;border-radius:8px;background:var(--navy-3);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--on-dark-2)}
+.v-pal .a{background:var(--lagoon);color:var(--on-accent)}.v-pal .n{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+.v-ask{align-self:flex-end;background:var(--lagoon);color:var(--on-accent);border-radius:18px 18px 6px 18px;padding:12px 16px;font-weight:700;max-width:88%}
+
+/* Kakadu World */
+.world{background:#106E92;color:#FFFFFF;position:relative;overflow:clip;padding-block:clamp(72px,9vw,120px) clamp(64px,8vw,110px)}
+.world .eyebrow{color:#FFE3A1}
+.world .head{margin-bottom:0;position:relative;z-index:2}
+.world .lead{color:#E3F3F8}
+.wd-stage{position:relative;margin-top:clamp(12px,2vw,28px)}
+.wd-map{position:relative;overflow:hidden}
+.wd-in{position:relative;width:max(112vw,1240px);margin-left:calc(50vw - max(112vw,1240px)*.47);aspect-ratio:1800/1100}
+.wd-in > img{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent)}
+.pin{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #FFFFFF;padding:0;background:#FFFFFF;box-shadow:0 6px 18px rgba(3,34,48,.45);transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .2s;z-index:1}
+.pin img{width:100%;height:100%;border-radius:50%;display:block}
+.pin span{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);background:#071827;color:#FFFFFF;border-radius:8px;padding:2px 8px;font-weight:800;font-size:12.5px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.pin[aria-pressed="true"]{border-color:var(--gold);transform:scale(1.22);z-index:3}
+.pin[aria-pressed="true"] span{opacity:1}
+.pin.ok::after{content:"★";position:absolute;right:-7px;top:-7px;width:23px;height:23px;border-radius:50%;background:#F5B82E;color:#071827;font-size:13px;line-height:23px;text-align:center}
+@media (hover:hover) and (pointer:fine){.pin:hover{transform:scale(1.14);z-index:4}.pin:hover span{opacity:1}.pin[aria-pressed="true"]:hover{transform:scale(1.22)}}
+.wd-dock{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none}
+.wd-card{pointer-events:auto;width:min(396px,100%);background:var(--surface);color:var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(3,30,43,.65);z-index:5}
+.wd-card.swap{animation:tourIn .4s cubic-bezier(.2,.8,.2,1)}
+.wd-sc{position:relative;aspect-ratio:16/8.4;overflow:hidden;background:#DDEBE8}
+.wd-sc img{width:100%;height:100%;object-fit:cover;display:block}
+.wd-sc .lvl{position:absolute;left:14px;top:14px;background:#071827;color:#FFFFFF;font-weight:800;font-size:13px;border-radius:999px;padding:4px 11px}
+.wd-sc .stars{position:absolute;right:14px;top:14px;background:#071827;color:#F5B82E;font-weight:800;font-size:13px;border-radius:999px;padding:4px 11px;font-variant-numeric:tabular-nums}
+.wd-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.wd-say{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:17px;line-height:1.4}
+.wd-say button{border:0;background:var(--foam);color:var(--teal);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.wd-say small{display:block;font-weight:700;color:var(--ink-3);font-size:13.5px}
+.wd-task{color:var(--ink-2);font-size:15px;line-height:1.45}
+.wd-opts{display:flex;flex-direction:column;gap:8px}
+.wd-opts button{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:11px 14px;font-weight:700;font-size:15.5px;text-align:left;line-height:1.35;transition:border-color .2s,background .2s,scale .16s}
+.wd-opts button:active{scale:.98}
+@media (hover:hover) and (pointer:fine){.wd-opts button:not(:disabled):hover{border-color:var(--teal)}}
+.wd-opts .ok{border-color:var(--teal);background:var(--tint-ok)}
+.wd-opts .miss{border-color:var(--coral);background:var(--tint-no);animation:shake .36s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.wd-fb{font-weight:700;font-size:15px;line-height:1.45;min-height:22px}
+.wd-fb.good{color:var(--teal)}:root[data-theme="dark"] .wd-fb.good{color:var(--lagoon)}
+.wd-fb.bad{color:var(--coral-d)}:root[data-theme="dark"] .wd-fb.bad{color:var(--coral)}
+.wd-card .btn{align-self:flex-start}
+@media (max-width:960px){
+  .wd-map{height:clamp(430px,56vw,540px)}
+  .wd-in{width:max(1000px,136vw);margin-left:calc(50vw - max(1000px,136vw)*.628);margin-top:-72px}
+  .wd-dock{position:relative;inset:auto;margin-top:-56px;justify-content:center}
+  .wd-card{width:100%;max-width:520px}
+}
+.wd-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,72px)}
+.wd-more figure{margin:0}
+.wd-more img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px;display:block}
+.wd-more b{display:block;font-family:var(--f-display);font-weight:600;font-size:17px;margin-top:14px;line-height:1.3}
+.wd-more span{display:block;color:#E3F3F8;font-size:15px;line-height:1.5;margin-top:4px}
+.wd-cta{margin-top:clamp(32px,4vw,52px);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+@media (max-width:900px){.wd-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.wd-more b{font-size:15px}.wd-more span{font-size:14px}}
+
+/* Games: Kakadu Rush */
+.rush{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1600/660;background:#1B2C3B;color:#FFFFFF;user-select:none;-webkit-user-select:none;touch-action:manipulation;isolation:isolate}
+.rush > img.road{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.rush .lines{position:absolute;inset:0;pointer-events:none}
+.rush .lines svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 28.4%;animation:lane 1.9s linear infinite;animation-play-state:paused;opacity:0}
+.rush.run .lines svg{animation-play-state:running}
+@keyframes lane{0%{transform:scale(.09);opacity:0}30%{transform:scale(.125);opacity:.7}55%{transform:scale(.19);opacity:.8}72%{transform:scale(.29);opacity:.85}84%{transform:scale(.46);opacity:.9}92%{transform:scale(.72)}97%{transform:scale(1.15)}100%{transform:scale(1.9);opacity:.9}}
+.rush .word{position:absolute;left:50%;top:5.5%;transform:translateX(-50%);z-index:4;background:#0B5E57;border:3px solid #FFFFFF;border-radius:12px;padding:8px 14px 8px 22px;display:flex;align-items:center;gap:14px;font-family:var(--f-display);font-weight:700;font-size:clamp(20px,2.7vw,36px);line-height:1.1;box-shadow:0 10px 24px rgba(0,0,0,.3);white-space:nowrap}
+.rush .word button{border:0;background:#FFFFFF;color:#0B5E57;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.rush .hud{position:absolute;top:5.5%;z-index:4;background:#071827;border-radius:12px;padding:7px 13px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;display:flex;align-items:center;gap:7px}
+.rush .hud.l{left:2.4%}.rush .hud.r{right:2.4%}
+.rush .hud .ic{color:var(--gold)}
+.gates{position:absolute;inset:0;z-index:2;transform-origin:50% 30%}
+.gate{position:absolute;top:33%;width:25%;border:0;background:none;padding:0;color:#FFFFFF;transform:translateX(-50%);display:block}
+.gate b{display:grid;place-items:center;min-height:clamp(52px,6.4vw,84px);background:#0F7F76;border:3px solid #FFFFFF;border-radius:10px;padding:6px 8px;font-weight:800;font-size:clamp(14px,1.55vw,21px);line-height:1.15;text-align:center;box-shadow:0 10px 20px rgba(0,0,0,.28);transition:background .15s;overflow-wrap:anywhere}
+.gate::before,.gate::after{content:"";position:absolute;top:100%;width:6px;height:clamp(24px,5vw,66px);background:#CFDCE2}
+.gate::before{left:10%}.gate::after{right:10%}
+.gate:nth-child(1){left:20%}.gate:nth-child(2){left:50%}.gate:nth-child(3){left:80%}
+@media (hover:hover) and (pointer:fine){.gate:not(:disabled):hover b{background:#0B5E57}}
+.gate.ok b{background:#F5B82E;color:#071827;border-color:#FFFFFF}
+.gate.miss b{background:#C9512F}
+.gate:focus-visible{outline:none}.gate:focus-visible b{outline:4px solid var(--gold);outline-offset:3px}
+.rcar{position:absolute;z-index:3;bottom:2.5%;left:50%;width:clamp(128px,21%,262px);margin-left:calc(clamp(128px,21%,262px)/-2);transition:translate .42s cubic-bezier(.3,.9,.3,1);translate:var(--lx,0) 0;pointer-events:none}
+.rcar img{width:100%;height:auto;display:block;transform-origin:50% 90%}
+.rush.run .rcar img{animation:rcar .5s ease-in-out infinite alternate}
+@keyframes rcar{to{transform:translateY(-2px)}}
+.rcar.hit img{animation:shake .36s!important}
+.rush .plus{position:absolute;z-index:5;left:2.4%;top:16%;font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2.6vw,34px);color:#FFD46B;text-shadow:0 2px 0 #071827,0 0 14px rgba(7,24,39,.7);pointer-events:none;opacity:0;white-space:nowrap}
+.rush .over{position:absolute;inset:0;z-index:6;background:rgba(7,24,39,.7);display:grid;place-items:center;text-align:center;padding:20px}
+.rush .over[hidden]{display:none}
+.rush .over > div{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:520px}
+.rush .over h3{font-size:clamp(26px,3.4vw,44px);font-weight:700}
+.rush .over p{color:#D5E6EC;font-size:clamp(15px,1.3vw,17.5px)}
+.rush .over .hero-ctas{justify-content:center}
+.rush-key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;color:var(--ink-3);font-weight:600;font-size:14.5px}
+@media (max-width:760px){
+  .rush{aspect-ratio:auto;height:min(520px,82svh)}
+  .rush > img.road{object-position:50% 50%}
+  .rush .lines svg{transform-origin:50% 30.6%}
+  .rush .word{top:62px}
+  .rush .plus{left:12px;top:56px;font-size:18px}
+  .rush .hud{top:12px}.rush .hud.l{left:12px}.rush .hud.r{right:12px}
+  .gate{top:35%;width:30.5%}.gate:nth-child(1){left:17%}.gate:nth-child(3){left:83%}
+  .gate b{min-height:66px;border-width:2px}
+  .rcar{width:138px;margin-left:-69px;bottom:18px}
+}
+.gm2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(36px,4vw,56px)}
+.gm2 img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:24px;display:block}
+.gm2 h3{margin-top:18px;font-size:clamp(20px,1.9vw,25px)}
+.gm2 p{color:var(--ink-2);margin-top:6px;max-width:56ch}
+.mini{margin-top:clamp(36px,4vw,56px)}
+.mini > p{font-weight:800;font-size:17px;margin-bottom:16px}
+.mini ul{list-style:none;margin:0 calc(var(--gut-r)*-1) 0 calc(var(--gut-l)*-1);padding:0 var(--gut-r) 6px var(--gut-l);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(178px,1fr);gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.mini ul::-webkit-scrollbar{display:none}
+.mini li{scroll-snap-align:center;font-weight:700;font-size:15px}
+.mini img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;margin-bottom:8px}
+@media (max-width:700px){.gm2{grid-template-columns:minmax(0,1fr)}}
+
+/* IELTS */
+.ielts{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:stretch}
+.paper{background:var(--surface);border-radius:var(--r-lg);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.paper-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-weight:800;font-size:14.5px;color:var(--ink-3)}
+.essay{font-size:clamp(17px,1.5vw,20px);line-height:2;color:var(--ink)}
+.err{border:0;background:var(--tint-coral);color:inherit;font:inherit;padding:1px 6px;border-radius:7px;box-shadow:inset 0 -3px 0 var(--coral);transition:background .2s;line-height:1.5}
+.err[aria-pressed="true"]{outline:2px solid var(--coral-d);outline-offset:1px}
+.err.fixed[aria-pressed="true"]{outline-color:var(--teal)}
+.err.fixed{background:var(--tint-ok);box-shadow:inset 0 -3px 0 var(--lagoon)}
+.err-box{background:var(--foam);border-radius:18px;padding:16px 18px;min-height:112px;display:flex;flex-direction:column;gap:5px;font-size:15.5px;margin-top:auto}
+.err-box b{font-size:16.5px}.err-box b s{color:var(--ink-3);font-weight:600}
+.err-box span{color:var(--ink-2)}
+.bandc{background:var(--navy);color:var(--on-dark);border-radius:var(--r-lg);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:22px;min-width:0}
+.bandc .big{display:flex;align-items:flex-end;gap:14px}
+.bandc .big b{font-family:var(--f-display);font-weight:800;font-size:clamp(60px,6.4vw,88px);line-height:.95;letter-spacing:-.04em;color:var(--gold);font-variant-numeric:tabular-nums}
+.bandc .big span{font-weight:700;color:var(--on-dark-2);font-size:15px;line-height:1.35;padding-bottom:8px}
+.crit{display:flex;flex-direction:column;gap:14px}
+.crit div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-weight:700;font-size:15px}
+.crit i{grid-column:1/-1;height:8px;border-radius:8px;background:var(--navy-3);overflow:hidden}
+.crit i::after{content:"";display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--v));background:var(--lagoon);border-radius:8px}
+.crit em{font-style:normal;font-variant-numeric:tabular-nums}
+.ex-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin:clamp(32px,4vw,52px) 0 0}
+.ex-list div{border-top:3px solid var(--teal);padding-top:16px}
+.ex-list dt{font-family:var(--f-display);font-weight:600;font-size:18px}
+.ex-list dd{margin:8px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+@media (max-width:960px){.ielts{grid-template-columns:minmax(0,1fr)}.ex-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ex-list{grid-template-columns:minmax(0,1fr)}.essay{line-height:1.95}}
+
+/* Reader */
+.reader{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(18px,2.4vw,32px);align-items:start}
+.rd-text{background:var(--surface);border-radius:var(--r-lg);padding:clamp(22px,3.2vw,44px);min-width:0}
+.rd-lv{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.rd-lv button{border:2px solid var(--line-warm);background:transparent;border-radius:12px;padding:7px 14px;font-weight:800;font-size:15px}
+.rd-lv button[aria-pressed="true"]{background:var(--inv-bg);border-color:var(--inv-bg);color:var(--inv-fg)}
+.rd-text h3{font-size:clamp(21px,2.2vw,29px);font-weight:700}
+.rd-text p{font-size:clamp(17px,1.45vw,19.5px);line-height:1.85;margin-top:16px;max-width:62ch}
+.tapw{border:0;background:none;font:inherit;color:inherit;padding:0 1px;border-radius:5px;box-shadow:inset 0 -2px 0 var(--gold);transition:background .15s;line-height:1.4}
+.tapw:hover{background:var(--gold-soft)}
+.tapw[aria-pressed="true"]{background:var(--gold);color:var(--on-accent)}
+.rd-side{display:flex;flex-direction:column;gap:16px;position:sticky;top:96px}
+.wpop{background:var(--navy);color:var(--on-dark);border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.wpop .w{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--f-display);font-weight:700;font-size:25px;line-height:1.2}
+.wpop .w button{border:0;background:var(--navy-3);color:var(--lagoon);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none}
+.wpop .ipa{color:var(--on-dark-2);font-size:15px}
+.wpop .tr{color:var(--gold);font-weight:800;font-size:19px}
+.wpop .ex{color:var(--on-dark-2);font-size:15px;line-height:1.5}
+.wpop .btn{align-self:flex-start;margin-top:10px}
+.nb{border:2px dashed var(--line-warm);border-radius:24px;padding:18px 22px}
+.nb b{display:block;font-size:15.5px}
+.nb ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.nb li{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15.5px;animation:tourIn .35s cubic-bezier(.2,.8,.2,1)}
+.nb li span{color:var(--ink-3);font-weight:600;font-size:14px;white-space:nowrap}
+.nb p{color:var(--ink-3);font-size:14.5px;margin-top:6px}
+@media (max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}.rd-side{position:static}}
+
+/* Helper + Telegram */
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px}
+.ask{background:var(--surface);border-radius:var(--r-lg);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.ask p.d,.tgc p.d{color:var(--ink-2);margin-top:-8px}
+.ask-q{display:flex;flex-wrap:wrap;gap:8px}
+.ask-q button{border:2px solid var(--line);background:transparent;border-radius:14px;padding:9px 14px;font-weight:700;font-size:15px;text-align:left}
+.ask-q button[aria-pressed="true"]{border-color:var(--teal);background:var(--tint-ok)}
+.ask-a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;background:var(--foam);border-radius:22px;padding:20px;min-height:216px;align-items:start}
+.ask-a > div:last-child{display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.55}
+.ask-a table{border-collapse:collapse;width:100%;font-size:15px}
+.ask-a td{padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+.ask-a td:first-child{font-weight:800;white-space:nowrap}
+.ask-a i{font-style:normal;font-weight:700}
+.tgc{background:var(--navy);color:var(--on-dark);border-radius:var(--r-lg);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.tgc p.d{color:var(--on-dark-2)}
+.tg-chat{background:var(--navy-2);border:1px solid var(--line-dark);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:196px;justify-content:flex-end}
+.tg-chat div{max-width:88%;border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.5}
+.tg-chat .u{align-self:flex-end;background:var(--lagoon);color:var(--on-accent);font-weight:700}
+.tg-chat .b{align-self:flex-start;background:var(--navy-3);animation:tourIn .35s cubic-bezier(.2,.8,.2,1)}
+.tg-cmd{display:flex;flex-wrap:wrap;gap:8px}
+.tg-cmd button{border:1.5px solid var(--line-dark);background:transparent;color:var(--on-dark);border-radius:12px;padding:8px 13px;font-weight:800;font-size:14.5px}
+.tg-cmd button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-accent)}
+.tgc .btn{align-self:flex-start}
+@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.ask-a{grid-template-columns:minmax(0,1fr)}.ask-a .m{width:64px}}
+
+/* Activity map */
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--navy-3)}
+.heat .h1{background:#11524F}.heat .h2{background:#15857A}.heat .h3{background:#19C2B0}.heat .h4{background:#F5B82E}
+@media (max-width:520px){.heat{gap:3px}.heat i{border-radius:3px}}
+
 /* Mascot animation */
 .m{display:block}
 .bird{width:100%;height:auto;display:block;overflow:visible}
@@ -564,8 +808,8 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
 /* Reveal (content stays visible at rest) */
 .js .rv{transform:translateY(26px);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{transform:none}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--navy);color:var(--white);padding:14px 20px;border-radius:16px;font-weight:700;z-index:90;transition:transform .45s cubic-bezier(.3,1.4,.5,1);box-shadow:var(--shadow);max-width:calc(100% - 32px)}
-.toast.on{transform:translate(-50%,0)}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--navy);color:var(--white);padding:14px 20px;border-radius:16px;font-weight:700;z-index:90;transition:transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s .45s;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+.toast.on{visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 .confetti{position:fixed;width:10px;height:14px;border-radius:3px;z-index:95;pointer-events:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -582,9 +826,10 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
     <nav class="nav-links" aria-label="Main">
       <a href="#features" data-t="n_feat">Imkoniyatlar</a>
       <a href="#demo" data-t="n_demo">AI ustoz</a>
-      <a href="#roadmap" data-t="n_how">Qanday ishlaydi</a>
+      <a href="#world" data-t="n_world">Kakadu World</a>
+      <a href="#games" data-t="n_games">O‘yinlar</a>
+      <a href="#ielts">IELTS</a>
       <a href="#pricing" data-t="n_price">Narxlar</a>
-      <a href="#faq" data-t="n_faq">Savollar</a>
     </nav>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
@@ -598,7 +843,9 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
   <nav class="mnav" id="mnav" hidden aria-label="Mobile">
     <a href="#features" data-t="n_feat">Imkoniyatlar</a>
     <a href="#demo" data-t="n_demo">AI ustoz</a>
-    <a href="#roadmap" data-t="n_how">Qanday ishlaydi</a>
+    <a href="#world" data-t="n_world">Kakadu World</a>
+    <a href="#games" data-t="n_games">O‘yinlar</a>
+    <a href="#ielts">IELTS</a>
     <a href="#pricing" data-t="n_price">Narxlar</a>
     <a href="#faq" data-t="n_faq">Savollar</a>
     <a class="btn btn-dark btn-sm to-app" href="#"><span data-t="cta_app">Platformaga kirish</span><span class="dot"><svg class="ic" data-ic="arrow"></svg></span></a>
@@ -689,80 +936,19 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
   </div>
 </section>
 
-<!-- FEATURES -->
+<!-- PLATFORM TOUR -->
 <section class="band foam" id="features">
   <div class="wrap">
     <div class="head split">
       <div>
-        <span class="eyebrow" data-t="f_eye">Bitta platforma — butun ekotizim</span>
-        <h2 data-t="f_title">Gapirish uchun kerak bo‘lgan hamma narsa bir joyda</h2>
+        <span class="eyebrow" data-t="f_eye"></span>
+        <h2 data-t="f_title"></h2>
       </div>
-      <p class="lead" style="max-width:40ch" data-t="f_sub">11 yo‘nalish bitta maqsadga xizmat qiladi: erkin muloqot.</p>
+      <p class="lead" style="max-width:40ch" data-t="f_sub"></p>
     </div>
-    <div class="bento">
-      <article class="card c-ai rv">
-        <div class="ico"><svg class="ic" data-ic="mic"></svg></div>
-        <h3 data-t="f1t">AI bilan ovozli suhbat</h3>
-        <p data-t="f1d"></p>
-        <div class="m" data-bird='{"emo":"talk","acc":["headphones"],"bg":"#12293D","shape":"square"}'></div>
-      </article>
-      <article class="card c-live rv">
-        <div class="ico" style="background:var(--surface)"><svg class="ic" data-ic="users"></svg></div>
-        <h3 data-t="f2t">Jonli suhbatlar</h3>
-        <p data-t="f2d"></p>
-        <div class="timer"><span class="clock" id="miniClock">10:00</span>
-          <div class="avs"><span style="background:var(--lagoon)">UZ</span><span style="background:var(--gold)">BR</span><span style="background:var(--coral)">JP</span><span style="background:#C9DDF0">DE</span></div>
-        </div>
-      </article>
-      <article class="card c-speak rv">
-        <div class="ico"><svg class="ic" data-ic="chart"></svg></div>
-        <h3 data-t="f8t">Speaking tahlili</h3>
-        <p data-t="f8d"></p>
-        <div class="bars" id="fBars"></div>
-      </article>
-      <article class="card c-2 rv">
-        <div class="ico"><svg class="ic" data-ic="route"></svg></div>
-        <h3 data-t="f3t">Shaxsiy o‘quv yo‘li</h3>
-        <p data-t="f3d"></p>
-      </article>
-      <article class="card c-2 c-gold rv">
-        <div class="ico"><svg class="ic" data-ic="book"></svg></div>
-        <h3 data-t="f4t">Lug‘at</h3>
-        <p data-t="f4d"></p>
-        <div class="mini-word"><b>eager</b><span>/ˈiːɡər/</span></div>
-      </article>
-      <article class="card c-2 rv">
-        <div class="ico"><svg class="ic" data-ic="pen"></svg></div>
-        <h3 data-t="f7t">Writing</h3>
-        <p data-t="f7d"></p>
-        <div class="write-demo">She <s>don't</s> <ins>doesn't</ins> like <s>a</s> coffee.</div>
-      </article>
-      <article class="card c-1 rv">
-        <div class="ico"><svg class="ic" data-ic="puzzle"></svg></div>
-        <h3 data-t="f5t">Grammatika</h3>
-        <p data-t="f5d"></p>
-      </article>
-      <article class="card c-1 rv">
-        <div class="ico"><svg class="ic" data-ic="headphones"></svg></div>
-        <h3 data-t="f6t">Listening va Reading</h3>
-        <p data-t="f6d"></p>
-      </article>
-      <article class="card c-1 rv">
-        <div class="ico"><svg class="ic" data-ic="cap"></svg></div>
-        <h3 data-t="f9t">IELTS va CEFR</h3>
-        <p data-t="f9d"></p>
-      </article>
-      <article class="card c-1 c-gold rv">
-        <div class="ico"><svg class="ic" data-ic="flame"></svg></div>
-        <h3 data-t="f10t">Gamifikatsiya</h3>
-        <p data-t="f10d"></p>
-        <div class="flames"><span><svg class="ic" data-ic="flame"></svg></span><span><svg class="ic" data-ic="flame"></svg></span><span><svg class="ic" data-ic="flame"></svg></span><span><svg class="ic" data-ic="flame"></svg></span><span class="off"><svg class="ic" data-ic="flame"></svg></span></div>
-      </article>
-      <article class="card c-1 rv" style="grid-column:span 12;flex-direction:row;flex-wrap:wrap;align-items:center;gap:20px">
-        <div class="ico" style="margin:0"><svg class="ic" data-ic="trend"></svg></div>
-        <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px"><h3 data-t="f11t">Progress monitoring</h3><p data-t="f11d"></p></div>
-        <a class="btn btn-dark btn-sm to-app" href="#"><span data-t="cta_start">Bepul boshlash</span><span class="dot"><svg class="ic" data-ic="arrow"></svg></span></a>
-      </article>
+    <div class="tour">
+      <div class="tour-tabs" id="tourTabs" role="tablist"></div>
+      <div class="tour-panel" id="tourPanel" role="tabpanel" tabindex="-1">{{TOUR}}</div>
     </div>
   </div>
 </section>
@@ -813,6 +999,116 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
         <span class="cd" id="peClock" aria-live="polite">10:00</span>
       </div>
       <p class="fine" data-t="pe_note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- KAKADU WORLD -->
+<section class="world" id="world">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Kakadu World</span>
+      <h2 data-t="w_title"></h2>
+      <p class="lead" data-t="w_sub"></p>
+    </div>
+  </div>
+  <div class="wd-stage">
+    <div class="wd-map"><div class="wd-in">
+      <img src="/assets/platform/map-1800.webp" srcset="/assets/platform/map-1100.webp 1100w, /assets/platform/map-1800.webp 1800w" sizes="(max-width:960px) 1080px, 112vw" width="1800" height="1100" loading="lazy" decoding="async" alt="Kakadu World">
+      <div id="wdPins"></div>
+    </div></div>
+    <div class="wrap wd-dock"><div class="wd-card" id="wdCard" aria-live="polite"></div></div>
+  </div>
+  <div class="wrap">
+    <div class="wd-more">
+      <figure><img src="/assets/platform/case.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><figcaption><b data-t="w1t"></b><span data-t="w1d"></span></figcaption></figure>
+      <figure><img src="/assets/platform/home.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><figcaption><b data-t="w2t"></b><span data-t="w2d"></span></figcaption></figure>
+      <figure><img src="/assets/platform/courier.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><figcaption><b data-t="w3t"></b><span data-t="w3d"></span></figcaption></figure>
+      <figure><img src="/assets/platform/place-london.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><figcaption><b data-t="w4t"></b><span data-t="w4d"></span></figcaption></figure>
+    </div>
+    <div class="wd-cta"><a class="btn btn-lagoon to-app" data-to="/world" href="#"><span data-t="w_cta"></span><span class="dot"><svg class="ic" data-ic="arrow"></svg></span></a></div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="band white" id="games">
+  <div class="wrap">
+    <div class="head split">
+      <div>
+        <span class="eyebrow" data-t="gm_eye"></span>
+        <h2 data-t="gm_title"></h2>
+      </div>
+      <p class="lead" style="max-width:42ch" data-t="gm_sub"></p>
+    </div>
+    <div class="rush" id="rush" tabindex="0" role="group" aria-label="Kakadu Rush">
+      <img class="road" src="/assets/platform/rush-road.webp" width="1600" height="620" loading="lazy" decoding="async" alt="">
+      <div class="lines" id="rushLines" aria-hidden="true"></div>
+      <div class="hud l"><svg class="ic" data-ic="star"></svg><span id="rushCoins">0</span></div>
+      <div class="word"><span id="rushWord">weather</span><button type="button" id="rushSay" aria-label="Play"><svg class="ic" data-ic="speaker"></svg></button></div>
+      <div class="hud r"><span id="rushNo">1 / 6</span></div>
+      <div class="gates" id="rushGates"></div>
+      <div class="rcar" id="rushCar"><img src="/assets/platform/rush-car.webp" width="560" height="364" loading="lazy" decoding="async" alt="Kakadu"></div>
+      <div class="plus" id="rushPlus" aria-hidden="true"></div>
+      <div class="over" id="rushOver"></div>
+    </div>
+    <p class="rush-key"><span data-t="gm_k1"></span><span data-t="gm_k2"></span></p>
+    <div class="gm2">
+      <div><img src="/assets/platform/rescue-cover.webp" width="960" height="480" loading="lazy" decoding="async" alt="Word Rescue"><h3>Word Rescue</h3><p data-t="gm_wr"></p></div>
+      <div><img src="/assets/platform/echo-cover.webp" width="960" height="480" loading="lazy" decoding="async" alt="Kakadu Echo"><h3>Kakadu Echo</h3><p data-t="gm_ec"></p></div>
+    </div>
+    <div class="mini"><p data-t="gm_mini"></p><ul id="miniList"></ul></div>
+  </div>
+</section>
+
+<!-- IELTS -->
+<section class="band foam" id="ielts">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">IELTS</span>
+      <h2 data-t="ie_title"></h2>
+      <p class="lead" data-t="ie_sub"></p>
+    </div>
+    <div class="ielts">
+      <div class="paper">
+        <div class="paper-top"><span>Writing · Task 2</span><span id="ieCount"></span></div>
+        <p class="essay" id="essay" lang="en"></p>
+        <div class="err-box" id="errBox" aria-live="polite"></div>
+      </div>
+      <div class="bandc">
+        <div class="big"><b>5.5</b><span data-t="ie_band"></span></div>
+        <div class="crit" id="crit"></div>
+        <p class="tagline-s" data-t="ie_note"></p>
+        <a class="btn btn-lagoon to-app" data-to="/learn/writing" href="#" style="align-self:flex-start;margin-top:auto"><span data-t="ie_cta"></span><span class="dot"><svg class="ic" data-ic="arrow"></svg></span></a>
+      </div>
+    </div>
+    <dl class="ex-list">
+      <div><dt>Listening, Reading</dt><dd data-t="ie1"></dd></div>
+      <div><dt>Speaking</dt><dd data-t="ie2"></dd></div>
+      <div><dt data-t="ie3t"></dt><dd data-t="ie3"></dd></div>
+      <div><dt data-t="ie4t"></dt><dd data-t="ie4"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- READER -->
+<section class="band sand" id="read">
+  <div class="wrap">
+    <div class="head split">
+      <div>
+        <span class="eyebrow" data-t="r_eye"></span>
+        <h2 data-t="r_title"></h2>
+      </div>
+      <p class="lead" style="max-width:42ch" data-t="r_sub"></p>
+    </div>
+    <div class="reader">
+      <article class="rd-text">
+        <div class="rd-lv" id="rdLv" role="group" aria-label="CEFR"></div>
+        <div id="rdBody" lang="en"></div>
+      </article>
+      <aside class="rd-side">
+        <div class="wpop" id="wpop" aria-live="polite"></div>
+        <div class="nb"><b data-t="r_nb"></b><div id="nbList"></div></div>
+      </aside>
     </div>
   </div>
 </section>
@@ -895,13 +1191,36 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
         <p class="tagline-s" data-t="g_calcnote"></p>
       </div>
       <div class="panel p-league rv">
-        <h3><svg class="ic" data-ic="trophy"></svg><span data-t="g_league">Haftalik liga</span></h3>
-        <ul class="lb" id="lb"></ul>
-        <p class="tagline-s" data-t="sample"></p>
+        <h3><svg class="ic" data-ic="chart"></svg><span data-t="g_heat">Faollik xaritasi</span></h3>
+        <div class="heat" id="heat" aria-hidden="true"></div>
+        <p class="tagline-s" data-t="g_heatn"></p>
       </div>
       <div class="panel p-badges rv">
         <h3><svg class="ic" data-ic="star"></svg><span data-t="g_badges">Yutuqlar</span></h3>
         <div class="badges" id="badges"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HELPER + TELEGRAM -->
+<section class="band foam" id="helper">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" data-t="hp_eye"></span>
+      <h2 data-t="hp_title"></h2>
+    </div>
+    <div class="duo">
+      <div class="ask">
+        <h3 data-t="hp_ai"></h3><p class="d" data-t="hp_aid"></p>
+        <div class="ask-q" id="askQ" role="group"></div>
+        <div class="ask-a" aria-live="polite"><div class="m" data-bird='{"emo":"happy","bg":"#0F7F76"}'></div><div id="askA"></div></div>
+      </div>
+      <div class="tgc">
+        <h3 data-t="hp_tg"></h3><p class="d" data-t="hp_tgd"></p>
+        <div class="tg-chat" id="tgChat" aria-live="polite"></div>
+        <div class="tg-cmd" id="tgCmd" role="group"></div>
+        <a class="btn btn-lagoon btn-sm" href="https://t.me/KakaduEnglishBot" target="_blank" rel="noopener"><span data-t="hp_open"></span><span class="dot"><svg class="ic" data-ic="arrow"></svg></span></a>
       </div>
     </div>
   </div>
@@ -1013,10 +1332,10 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
         <p data-t="ft_tag">Ingliz tilida erkin gapir.</p>
       </div>
       <div class="foot-cols">
-        <div><b data-t="ft_p">Platforma</b><a href="#features" data-t="n_feat"></a><a href="#demo" data-t="n_demo"></a><a href="#live" data-t="f2t"></a><a href="#pricing" data-t="n_price"></a></div>
-        <div><b data-t="ft_l">O‘rganish</b><a href="#test" data-t="cta_test"></a><a href="#words" data-t="v_eye"></a><a href="#roadmap" data-t="n_how"></a><a href="#faq" data-t="n_faq"></a></div>
+        <div><b data-t="ft_p">Platforma</b><a href="#features" data-t="n_feat"></a><a href="#demo" data-t="n_demo"></a><a href="#live" data-t="f2t"></a><a href="#world" data-t="n_world"></a><a href="#games" data-t="n_games"></a><a href="#pricing" data-t="n_price"></a></div>
+        <div><b data-t="ft_l">O‘rganish</b><a href="#test" data-t="cta_test"></a><a href="#ielts">IELTS</a><a href="#read" data-t="r_eye"></a><a href="#words" data-t="v_eye"></a><a href="#roadmap" data-t="n_how"></a><a href="#faq" data-t="n_faq"></a></div>
         <div><b data-t="ab_guides">Foydali qo‘llanmalar</b>{{GUIDES_FOOT}}</div>
-        <div><b data-t="ft_s">Ijtimoiy tarmoqlar</b><a href="#">Telegram</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+        <div><b data-t="ft_s">Ijtimoiy tarmoqlar</b><a href="https://t.me/KakaduEnglishBot" target="_blank" rel="noopener">Telegram</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
       </div>
     </div>
     <div class="foot-bot"><span>© 2026 Kakadu English · kakaduenglish.uz</span><nav class="foot-langs" aria-label="Til / Язык / Language"><a href="/" hreflang="uz" lang="uz">O‘zbekcha</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/en/" hreflang="en" lang="en">English</a></nav><span data-t="ft_made">Toshkentda yaratilgan</span></div>
@@ -1031,7 +1350,8 @@ details p{padding:0 52px 20px 0;color:var(--ink-2);font-size:16px}
 document.documentElement.classList.add("js");
 
 /* ===== Config ===== */
-var PLATFORM_URL = "https://app.kakaduenglish.uz/en/login"; // ikkinchi sayt (platforma) havolasi shu yerga qo'yiladi
+var PLATFORM_URL = "https://app.kakaduenglish.uz/{{LANG}}/login"; // ikkinchi sayt (platforma) havolasi
+function appUrl(to){return PLATFORM_URL+(to?"?to="+encodeURIComponent(to):"");} // to: kirgandan keyin ochiladigan bo'lim
 
 /* ===== Icons (stroke) ===== */
 var IC = {
@@ -1176,7 +1496,7 @@ var T={
  i_tag:["Ingliz tili — AI ustoz bilan","Английский — с AI‑учителем","English with your AI tutor"],
  i_scroll:["Pastga suring","Листайте вниз","Scroll down"],
  h_title:['Ingliz tilida <span class="hl">erkin</span> gapir.','Говори по-английски <span class="hl">свободно</span>.','Speak English <span class="hl">freely</span>.'],
- h_sub:["Kakadu — AI ustoz, jonli suhbatdoshlar va shaxsiy o‘quv rejasini bitta joyga jamlagan platforma. O‘rganasiz, mashq qilasiz, xatolardan xulosa chiqarasiz va birinchi kundanoq gapira boshlaysiz.","Kakadu объединяет AI-наставника, живых собеседников и личный план обучения. Вы учитесь, практикуетесь, разбираете ошибки и начинаете говорить с первого дня.","Kakadu brings an AI tutor, live conversation partners and a personal learning plan into one place. You learn, practise, learn from your mistakes and start speaking from day one."],
+ h_sub:["AI ustoz bilan ovozli suhbat, jonli sheriklar, IELTS markazi, o‘yinlar va butun boshli 3D shahar. Tushunmagan joyingizni o‘zbek yoki rus tilida tushuntirib beradi.","Голосовые разговоры с AI-наставником, живые собеседники, центр IELTS, игры и целый 3D-город. Непонятное объяснит по-узбекски или по-русски.","Voice chats with an AI tutor, live partners, an IELTS centre, games and an entire 3D city. When you get stuck, it explains in Uzbek or Russian."],
  h_p1:["AI ustoz 24/7","AI-наставник 24/7","AI tutor 24/7"],
  h_p2:["10 daqiqalik jonli suhbatlar","Живые разговоры по 10 минут","10-minute live chats"],
  h_p3:["O‘zbek va rus tilida tushuntiradi","Объясняет на узбекском и русском","Explains in Uzbek and Russian"],
@@ -1189,31 +1509,10 @@ var T={
  p_title:["Grammatikani bilasiz, lekin gapirishga kelganda til tutiladimi?","Знаете грамматику, но когда нужно говорить, слова не идут?","You know the grammar, but freeze when it’s time to speak?"],
  p_now:["Hozir","Сейчас","Now"],
  p_with:["Kakadu bilan","С Kakadu","With Kakadu"],
- f_eye:["Bitta platforma — butun ekotizim","Одна платформа — целая экосистема","One platform, a whole ecosystem"],
- f_title:["Gapirish uchun kerak bo‘lgan hamma narsa bir joyda","Всё, чтобы заговорить, в одном месте","Everything you need to start speaking, in one place"],
- f_sub:["11 ta yo‘nalish bitta maqsadga xizmat qiladi: erkin muloqot.","11 направлений работают на одну цель: свободное общение.","11 learning areas, one goal: speaking with confidence."],
- f1t:["AI bilan ovozli suhbat","Голосовой чат с AI","Voice chat with AI"],
- f1d:["Kakadu siz bilan istalgan mavzuda gaplashadi. Tushunmasangiz, o‘zbek yoki rus tilida sodda qilib tushuntiradi. Xatolarni muloyim tuzatadi va hech qachon kulmaydi.","Kakadu говорит с вами на любую тему. Если непонятно, объяснит просто, по-узбекски или по-русски. Мягко исправляет ошибки и никогда не смеётся.","Kakadu talks with you about anything. When you get stuck, it explains simply in Uzbek or Russian. It corrects mistakes gently and never laughs at you."],
+ f_eye:["Bitta platforma, yetti bo‘lim","Одна платформа, семь разделов","One platform, seven sections"],
+ f_title:["Platforma ichida nimalar bor","Что внутри платформы","What’s inside the platform"],
+ f_sub:["Bo‘limni tanlang va ichiga qarang. Ko‘pini shu sahifaning o‘zida sinab ko‘rasiz.","Выберите раздел и загляните внутрь. Многое можно попробовать прямо на этой странице.","Pick a section and look inside. You can try most of it right on this page."],
  f2t:["Jonli suhbatlar","Живые разговоры","Live conversations"],
- f2d:["Darajangizga mos suhbatdosh bilan juftlashib, 10 daqiqa jonli gaplashing.","Подберём собеседника вашего уровня для 10 минут живого общения.","Get paired with a partner at your level for 10 minutes of real talk."],
- f3t:["Shaxsiy o‘quv yo‘li","Личный план обучения","Personal learning path"],
- f3d:["Reja darajangiz, maqsadingiz va bo‘sh vaqtingizga qarab tuziladi va siz bilan birga o‘zgaradi.","План строится по уровню, цели и свободному времени и меняется вместе с вами.","Your plan is built around your level, goals and free time, and adapts as you grow."],
- f4t:["Lug‘at","Словарь","Vocabulary"],
- f4d:["Suhbatdagi yangi so‘zlar avtomatik saqlanadi va unutishdan oldin takrorlanadi.","Новые слова из разговоров сохраняются сами и повторяются до того, как забудутся.","New words from your chats are saved automatically and reviewed before you forget them."],
- f5t:["Grammatika","Грамматика","Grammar"],
- f5d:["Qisqa interaktiv darslar, mashqlar va testlar.","Короткие интерактивные уроки, упражнения и тесты.","Short interactive lessons, exercises and quizzes."],
- f6t:["Listening va Reading","Listening и Reading","Listening & Reading"],
- f6d:["Darajangizga mos audio va matnlar.","Аудио и тексты под ваш уровень.","Audio and texts matched to your level."],
- f7t:["Writing","Writing","Writing"],
- f7d:["Yozing — AI xatolarni ko‘rsatadi va yaxshiroq variant taklif qiladi.","Пишите — AI покажет ошибки и предложит вариант лучше.","Write, and AI highlights mistakes and suggests a better version."],
- f8t:["Speaking tahlili","Анализ речи","Speaking analysis"],
- f8d:["Har suhbatdan keyin talaffuz, grammatika, ravonlik va so‘z boyligi bo‘yicha baho olasiz.","После каждого разговора — оценка произношения, грамматики, беглости и словарного запаса.","After every chat you get scores for pronunciation, grammar, fluency and vocabulary."],
- f9t:["IELTS va CEFR","IELTS и CEFR","IELTS & CEFR"],
- f9d:["Imtihon formatidagi topshiriqlar va mock testlar.","Задания в формате экзамена и пробные тесты.","Exam-format tasks and mock tests."],
- f10t:["Gamifikatsiya","Геймификация","Gamification"],
- f10d:["Kunlik maqsadlar, XP, reytinglar va yutuqlar.","Ежедневные цели, XP, рейтинги и награды.","Daily goals, XP, leaderboards and achievements."],
- f11t:["Progress monitoring","Мониторинг прогресса","Progress tracking"],
- f11d:["Nimani o‘zlashtirganingiz, natijalaringiz va rivojlanish dinamikasi aniq grafiklarda ko‘rinadi.","Что вы освоили, ваши результаты и динамика роста — на понятных графиках.","See what you’ve mastered, your results and your growth on clear charts."],
  b_pron:["Talaffuz","Произношение","Pronunciation"],
  b_gram:["Grammatika","Грамматика","Grammar"],
  b_flu:["Ravonlik","Беглость","Fluency"],
@@ -1263,15 +1562,12 @@ var T={
  g_streak:["Kunlik seriya","Серия дней","Daily streak"],
  g_goal:["Bugungi maqsad","Цель на сегодня","Today’s goal"],
  g_calc:["Kuniga qancha vaqt ajratasiz?","Сколько времени в день?","How much time per day?"],
- g_league:["Haftalik liga","Недельная лига","Weekly league"],
  g_badges:["Yutuqlar","Достижения","Achievements"],
  g_calcnote:["Hisob: daqiqa × 365 kun. So‘zlar soni taxminiy, har 10 daqiqada ~6 ta yangi so‘z.","Расчёт: минуты × 365 дней. Число слов примерное, ~6 новых слов за 10 минут.","Maths: minutes × 365 days. Word count is an estimate, about 6 new words per 10 minutes."],
  o_hours:["soat gapirish amaliyoti yiliga","часов разговорной практики в год","hours of speaking practice a year"],
  o_chats:["ta 10 daqiqalik suhbat","10-минутных разговоров","10-minute conversations"],
  o_words:["ta yangi so‘z (taxminan)","новых слов (примерно)","new words (approx.)"],
  min:["daq","мин","min"],
- sample:["Namuna ma’lumotlar","Пример данных","Sample data"],
- you_lb:["Siz","Вы","You"],
  pr_eye:["Kimlar uchun","Для кого","Who it’s for"],
  pr_title:["Har bir maqsad uchun alohida yo‘l","Свой путь для каждой цели","A path for every goal"],
  c_eye:["Taqqoslash","Сравнение","Comparison"],
@@ -1303,12 +1599,78 @@ var T={
  ab_eye:["Kakadu English haqida","О Kakadu English","About Kakadu English"],
  ab_title:["Ingliz tilini onlayn o‘rganish — o‘zbek tilida tushuntirish bilan","Английский онлайн — с объяснениями на узбекском и русском","Learn English online, with explanations in Uzbek and Russian"],
  ab_p1:["Kakadu English — O‘zbekistondagi o‘quvchilar uchun yaratilgan ingliz tilini onlayn o‘rganish platformasi. Sun’iy intellektga asoslangan AI ustoz siz bilan ovozli suhbat qiladi, xatolaringizni tuzatadi va qoidalarni o‘zbek yoki rus tilida tushuntiradi.","Kakadu English — онлайн-платформа для изучения английского языка, созданная для учеников из Узбекистана. AI-наставник ведёт с вами голосовой диалог, исправляет ошибки и объясняет правила на узбекском или русском языке.","Kakadu English is an online platform for learning English, built for learners in Uzbekistan. Its AI tutor holds voice conversations with you, corrects your mistakes and explains the rules in Uzbek or Russian."],
- ab_p2:["Platformada speaking amaliyoti, grammatika, lug‘at, listening, reading va writing mashqlari bor. IELTS va CEFR (Multilevel) imtihonlariga tayyorgarlik uchun imtihon formatidagi topshiriqlar va mock testlar ham mavjud.","На платформе есть разговорная практика, грамматика, лексика, аудирование, чтение и письмо. Для подготовки к IELTS и CEFR (Multilevel) есть задания в формате экзамена и пробные тесты.","You get speaking practice, grammar, vocabulary, listening, reading and writing. For IELTS and CEFR (Multilevel) there are exam-format tasks and mock tests."],
+ ab_p2:["Platformada speaking amaliyoti, grammatika, lug‘at, listening, reading va writing mashqlari bor. IELTS uchun kompyuter formatidagi testlar, to‘liq mock va Writing tekshiruvi ishlaydi. Darajalar CEFR bo‘yicha, shuning uchun Multilevel imtihoniga tayyorlanayotganlarga ham mos.","На платформе есть разговорная практика, грамматика, лексика, аудирование, чтение и письмо. Для IELTS работают тесты в компьютерном формате, полный мок и проверка Writing. Уровни построены по CEFR, поэтому подходят и тем, кто готовится к Multilevel.","You get speaking practice, grammar, vocabulary, listening, reading and writing. For IELTS there are computer-format tests, a full mock and a Writing checker. Levels follow the CEFR, so they also suit people preparing for the Multilevel exam."],
  ab_p3:["Kakadu boshlang‘ich (A1) darajadan ilg‘or (C1) darajagacha bo‘lgan hamma uchun mos: maktab o‘quvchilari, talabalar, ishlaydiganlar va sayohatchilar. Ingliz tilini noldan o‘rganishni telefon yoki kompyuterdan, istalgan vaqtda boshlashingiz mumkin.","Kakadu подходит всем от начального (A1) до продвинутого (C1) уровня: школьникам, студентам, работающим и путешественникам. Учить английский с нуля можно с телефона или компьютера в любое время.","Kakadu suits everyone from beginner (A1) to advanced (C1): school students, university students, working professionals and travellers. Start learning English from scratch on your phone or computer, any time."],
  ab_tags:["Ko‘p qidiriladigan mavzular","Популярные темы","Popular topics"],
  ab_guides:["Foydali qo‘llanmalar","Полезные материалы","Helpful guides"],
  theme_d:["Tungi rejim","Тёмная тема","Dark mode"],
  theme_l:["Kunduzgi rejim","Светлая тема","Light mode"],
+ n_world:["Kakadu World","Kakadu World","Kakadu World"],
+ n_games:["O‘yinlar","Игры","Games"],
+ w_title:["Inglizcha gaplashadigan 3D shaharga kiring","Войдите в 3D-город, где говорят по-английски","Step into a 3D city that speaks English"],
+ w_sub:["Kakadu bilan shahar ustidan uchasiz, binolarga kirasiz va odamlar bilan gaplashasiz. Xaritadan kimnidir tanlang va unga javob bering.","Вы летаете над городом с Kakadu, заходите в здания и говорите с людьми. Выберите кого-нибудь на карте и ответьте.","Fly over the city with Kakadu, walk into buildings and talk to people. Pick someone on the map and answer them."],
+ w_pick:["Vazifa","Задание","Your task"],
+ w_next:["Keyingi odam","Следующий","Next person"],
+ w_bad:["Bu gap vaziyatga mos emas. Yana bir urinib ko‘ring.","Эта фраза не подходит. Попробуйте ещё раз.","That doesn’t fit the situation. Try once more."],
+ w_all:["Hammasi bilan gaplashdingiz! Platformada 50 dan ortiq missiya kutyapti.","Вы поговорили со всеми! На платформе ждут больше 50 миссий.","You talked to everyone! More than 50 missions are waiting on the platform."],
+ w_cta:["Shaharga kirish","Войти в город","Enter the city"],
+ w1t:["Detektiv","Детектив","Detective"],
+ w1d:["6 ta ish. Dalil yig‘asiz, guvohlarni so‘roq qilasiz va kim yolg‘on gapirayotganini topasiz.","6 дел. Собираете улики, допрашиваете свидетелей и находите, кто лжёт.","6 cases. Collect clues, question witnesses and find out who is lying."],
+ w2t:["Kakadu uyi","Дом Kakadu","Kakadu’s house"],
+ w2d:["5 ta xona. Missiyadan topgan tangalaringizga bezaysiz, buyumlar esa so‘z o‘yinini ochadi.","5 комнат. Обставляете на монеты с миссий, а предметы открывают игры со словами.","5 rooms. Furnish them with mission coins, and the items open word games."],
+ w3t:["Shahardagi ish","Работа в городе","Jobs in the city"],
+ w3d:["Pochta tarqatasiz, taom yetkazasiz, qahvaxonada buyurtma olasiz. Ko‘rsatmalar inglizcha.","Разносите почту, доставляете еду, принимаете заказы в кофейне. Инструкции на английском.","Deliver post, bring food, take orders in the café. The instructions are in English."],
+ w4t:["Dunyo shaharlari","Города мира","World cities"],
+ w4d:["London, Nyu-York, Sidney va Edinburg darslaringiz bilan birga ochiladi.","Лондон, Нью-Йорк, Сидней и Эдинбург открываются вместе с уроками.","London, New York, Sydney and Edinburgh open up as you finish lessons."],
+ gm_eye:["O‘yinlar","Игры","Games"],
+ gm_title:["So‘z yodlash emas, poyga","Не зубрёжка, а гонка","Not cramming. Racing."],
+ gm_sub:["Bu Kakadu Rush’ning kichik namunasi. Tepadagi so‘zning tarjimasi yozilgan darvozani tanlang.","Это маленькая версия Kakadu Rush. Выберите ворота с переводом слова.","This is a tiny version of Kakadu Rush. Pick the gate with the right meaning."],
+ gm_go:["Poygani boshlash","Начать гонку","Start the race"],
+ gm_start:["6 ta so‘z, 3 ta yo‘lak","6 слов, 3 полосы","6 words, 3 lanes"],
+ gm_startd:["Darvozani bosing yoki klaviaturada 1, 2, 3 tugmalaridan foydalaning.","Нажмите на ворота или клавиши 1, 2, 3.","Tap a gate or use the 1, 2, 3 keys."],
+ gm_end:["Marraga yetdingiz!","Финиш!","You finished!"],
+ gm_endd:["ta to‘g‘ri javob. Platformada so‘zlar o‘z lug‘atingizdan olinadi, do‘stlar bilan onlayn bellashasiz va 24 ta mashinani ochasiz.","верных ответов. На платформе слова берутся из вашего словаря, есть онлайн-гонки с друзьями и 24 машины.","correct. On the platform the words come from your own vocabulary, you race friends online and unlock 24 cars."],
+ gm_again:["Yana bir marta","Ещё раз","Race again"],
+ gm_full:["To‘liq o‘yinni ochish","Открыть полную игру","Open the full game"],
+ gm_k1:["Ketma-ket to‘g‘ri javoblar tangani ko‘paytiradi","Серия верных ответов умножает монеты","A streak of right answers multiplies your coins"],
+ gm_k2:["Xato qilingan so‘z platformada takrorlashga qaytadi","Слово с ошибкой вернётся на повторение","Missed words come back for review on the platform"],
+ gm_wr:["Ta’rifni o‘qib, so‘zni harfma-harf topasiz. Har xato bitta sharni yoradi, to‘g‘ri so‘zlar Kakaduni koinotgacha ko‘taradi.","Читаете определение и собираете слово по буквам. Ошибка лопает шарик, верные слова поднимают Kakadu до космоса.","Read the definition and spell the word. Every mistake pops a balloon, every right word lifts Kakadu towards space."],
+ gm_ec:["Janob Jimlik shahar tovushlarini o‘g‘irlagan. 60 ta missiyada diqqat bilan tinglab, ularni qaytarasiz.","Мистер Тишина украл звуки города. В 60 миссиях вы внимательно слушаете и возвращаете их.","Mr Silence has stolen the city’s sounds. Listen closely through 60 missions and bring them back."],
+ gm_mini:["Kakadu World ichida yana 15 ta tezkor o‘yin","Ещё 15 быстрых игр внутри Kakadu World","15 more quick games inside Kakadu World"],
+ ie_title:["Esseyingizdagi har bir xato izohi bilan","Каждая ошибка в эссе — с объяснением","Every mistake in your essay, explained"],
+ ie_sub:["Belgilangan joylarni bosing: nima xato va nega ekanini ko‘rasiz. Platformada bu o‘z esseyingiz bilan ishlaydi.","Нажмите на выделенные места: увидите, что не так и почему. На платформе это работает с вашим эссе.","Tap the marked parts to see what’s wrong and why. On the platform this works with your own essay."],
+ ie_fixed:["tuzatildi","исправлено","fixed"],
+ ie_start:["Birinchi belgini bosing","Нажмите на первую отметку","Tap the first mark"],
+ ie_startd:["Matnda 5 ta xato bor. Har biri nega xato ekanini tushuntiramiz.","В тексте 5 ошибок. Объясним каждую.","There are 5 mistakes in the text. We’ll explain each one."],
+ ie_done:["Hammasi tuzatildi!","Всё исправлено!","All fixed!"],
+ ie_doned:["Platformada tekshirilgan esselaringiz saqlanadi va o‘sishingiz ko‘rinib turadi.","На платформе проверенные эссе сохраняются, и виден ваш рост.","On the platform your checked essays are saved, so you can see yourself improve."],
+ ie_band:["taxminiy ball,\nto‘rt mezon bo‘yicha","примерный балл\nпо четырём критериям","estimated band\nacross four criteria"],
+ ie_note:["Namuna matn uchun. Bu rasmiy IELTS bahosi emas, taxminiy natija.","Для примера. Это ориентировочная оценка, не официальный балл IELTS.","For the sample text. This is an estimate, not an official IELTS score."],
+ ie_cta:["Esseyimni tekshirish","Проверить моё эссе","Check my essay"],
+ ie1:["Kompyuterdagi IELTS ko‘rinishida, vaqt bilan. Mashq rejimida har javobning matndagi dalili ko‘rsatiladi.","В формате компьютерного IELTS, на время. В режиме практики видно, где в тексте ответ.","Laid out like computer-delivered IELTS, with a timer. Practice mode shows the evidence for every answer."],
+ ie2:["Uch qism, ovozli savollar. Ravonlik, lug‘at, grammatika va talaffuz alohida baholanadi.","Три части, вопросы звучат голосом. Беглость, лексика, грамматика и произношение оцениваются отдельно.","Three parts with spoken questions. Fluency, vocabulary, grammar and pronunciation are scored separately."],
+ ie3t:["To‘liq mock","Полный мок","Full mock"],
+ ie3:["To‘rt bo‘limni bitta imtihon qilib topshirasiz. Uzilib qolsa, davom ettirasiz.","Четыре раздела одним экзаменом. Прервались — продолжите с того же места.","All four sections as one exam. If you get cut off, you pick up where you stopped."],
+ ie4t:["Xatolar daftari","Тетрадь ошибок","Mistake notebook"],
+ ie4:["Barcha urinishlardagi xatolar bir joyda: savol, sizning javobingiz va to‘g‘risi.","Ошибки всех попыток в одном месте: вопрос, ваш ответ и правильный.","Mistakes from every attempt in one place: the question, your answer and the right one."],
+ r_eye:["O‘qish va lug‘at","Чтение и словарь","Reading and vocabulary"],
+ r_title:["So‘zni bosing, ma’nosi shu yerda","Нажмите на слово и узнайте смысл","Tap a word, get its meaning"],
+ r_sub:["Kutubxonada A0 dan C1 gacha 300 ta maqola va hikoya bor. Mana uchtasidan parcha.","В библиотеке 300 статей и рассказов от A0 до C1. Вот отрывки из трёх.","The library has 300 articles and stories from A0 to C1. Here are pieces of three."],
+ r_save:["Lug‘atga saqlash","Сохранить в словарь","Save to vocabulary"],
+ r_saved:["Saqlandi","Сохранено","Saved"],
+ r_nb:["Mening lug‘atim","Мой словарь","My vocabulary"],
+ r_empty:["Saqlagan so‘zlaringiz shu yerda yig‘iladi.","Здесь появятся сохранённые слова.","Words you save will appear here."],
+ r_when:["ertaga takrorlanadi","повторение завтра","review tomorrow"],
+ hp_eye:["Doim yoningizda","Всегда рядом","Always with you"],
+ hp_title:["Savolingiz bo‘lsa, kutib o‘tirmaysiz","Есть вопрос? Ждать не придётся","Got a question? No waiting"],
+ hp_ai:["Kakadu AI","Kakadu AI","Kakadu AI"],
+ hp_aid:["Qoida, so‘z, gap yoki o‘z natijangiz haqida so‘raysiz. Bugun nima qilish kerakligini ham aytadi.","Спрашивайте о правиле, слове, фразе или своих результатах. Он подскажет и что делать сегодня.","Ask about a rule, a word, a sentence or your own results. It also tells you what to do today."],
+ hp_tg:["Telegram bot","Telegram-бот","Telegram bot"],
+ hp_tgd:["So‘z takrorlash va mini-testlar chatning o‘zida. Eslatma kuniga ko‘pi bilan 2 ta, tunda hech qachon.","Повторение слов и мини-тесты прямо в чате. Напоминаний не больше 2 в день и никогда ночью.","Word review and mini quizzes right in the chat. At most 2 reminders a day, never at night."],
+ hp_open:["Botni ochish","Открыть бота","Open the bot"],
+ tour_more:["Shu sahifada sinab ko‘ring","Попробуйте на этой странице","Try it on this page"],
+ g_heat:["Faollik xaritasi","Карта активности","Activity map"],
+ g_heatn:["Namuna. Har katak bir kun, rang esa o‘sha kundagi mashq hajmi. Har 7 kunlik seriya uchun bitta “muzlatish” olasiz: bir kun o‘tkazsangiz ham seriya saqlanadi.","Пример. Клетка — день, цвет — сколько вы занимались. За каждые 7 дней серии даётся «заморозка»: пропуск одного дня её не сбросит.","Sample. Each square is a day, the colour shows how much you practised. Every 7-day streak earns a “freeze”, so one missed day won’t break it."],
  soon:["Platforma havolasi tez orada qo‘shiladi","Ссылка на платформу скоро появится","The platform link is coming soon"]
 };
 function t(k){return T[k]?tr(T[k]):"";}
@@ -1417,7 +1779,6 @@ var WORDS=[
 ];
 
 var DAYS=[["Du","Se","Ch","Pa","Ju","Sh","Ya"],["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],["Mo","Tu","We","Th","Fr","Sa","Su"]];
-var LEAGUE=[{n:"Dilnoza",x:1240,c:"#F5B82E"},{n:"Kenji",x:1185,c:"#FF8E6E"},{n:"you",x:1120,c:"#19C2B0"},{n:"Maria",x:980,c:"#C9DDF0"},{n:"Aziz",x:910,c:"#FFD46B"}];
 var BADGES=[
  {n:["Birinchi suhbat","Первый разговор","First chat"],b:{emo:"happy",bg:"#0F7F76"}},
  {n:["7 kunlik seriya","7 дней подряд","7-day streak"],b:{emo:"star",bg:"#F5B82E"}},
@@ -1429,7 +1790,7 @@ var BADGES=[
 
 var PERSONAS=[
  {k:["Talabalar","Студенты","Students"],q:["Darsdan keyin 15 daqiqa — va ingliz tili kundalik odatga aylanadi.","15 минут после пар — и английский становится привычкой.","15 minutes after class, and English becomes a habit."],p:["Grammatika + lug‘at + AI suhbat","Грамматика + словарь + AI-разговор","Grammar + vocabulary + AI chat"],b:{emo:"happy",acc:["book"],bg:"#0F7F76",shape:"blob"}},
- {k:["IELTS / CEFR","IELTS / CEFR","IELTS / CEFR"],q:["Imtihon formatidagi Speaking va Writing, AI bahosi bilan. Har hafta mock test.","Speaking и Writing в формате экзамена с оценкой AI. Пробный тест каждую неделю.","Exam-format Speaking and Writing with AI scoring. A mock test every week."],p:["Mock testlar + Writing tahlili","Пробные тесты + разбор Writing","Mock tests + Writing feedback"],b:{emo:"star",acc:["cap"],bg:"#F5B82E",shape:"blob"}},
+ {k:["IELTS / CEFR","IELTS / CEFR","IELTS / CEFR"],q:["Imtihon formatidagi to‘rt bo‘lim, taxminiy ball va xatolar daftari.","Четыре раздела в формате экзамена, примерный балл и тетрадь ошибок.","Four exam-format sections, estimated bands and a mistake notebook."],p:["Mock testlar + Writing tahlili","Пробные тесты + разбор Writing","Mock tests + Writing feedback"],b:{emo:"star",acc:["cap"],bg:"#F5B82E",shape:"blob"}},
  {k:["Mutaxassislar","Специалисты","Professionals"],q:["Uchrashuv, intervyu va prezentatsiya uchun biznes ingliz tili.","Деловой английский для встреч, собеседований и презентаций.","Business English for meetings, interviews and presentations."],p:["Biznes stsenariylar + jonli suhbat","Бизнес-сценарии + живой разговор","Business scenarios + live chat"],b:{emo:"wink",acc:["glasses","bow"],bg:"#12293D",shape:"blob"}},
  {k:["Sayohatchilar","Путешественники","Travellers"],q:["Aeroport, mehmonxona va kafe — chet elda o‘zingizni erkin his qiling.","Аэропорт, отель, кафе — чувствуйте себя свободно за границей.","Airports, hotels and cafés: feel at ease abroad."],p:["Real hayot stsenariylari","Сценарии из реальной жизни","Real-life scenarios"],b:{emo:"wow",acc:["globe"],bg:"#19C2B0",shape:"blob"}},
  {k:["Gapirishdan qo‘rqadiganlar","Те, кто боится говорить","Shy speakers"],q:["Avval AI bilan, xavfsiz muhitda. Ishonch paydo bo‘lgach — odamlar bilan.","Сначала с AI, в безопасной обстановке. Когда появится уверенность — с людьми.","Start with AI in a safe space. Once you feel confident, move on to people."],p:["AI suhbat → jonli suhbat","AI-разговор → живой разговор","AI chat → live chat"],b:{emo:"love",bg:"#FF8E6E",shape:"blob"}},
@@ -1441,30 +1802,134 @@ var CMP=[
  {r:["Ona tilida tushuntirish","Объяснения на родном языке","Explanations in your language"],v:["y","n","y"]},
  {r:["Istalgan vaqtda, 24/7","В любое время, 24/7","Any time, 24/7"],v:["n","y","y"]},
  {r:["Haqiqiy odamlar bilan suhbat","Разговор с живыми людьми","Talking with real people"],v:["y","n","y"]},
+ {r:["IELTS testlari va esse tekshiruvi","Тесты IELTS и проверка эссе","IELTS tests and essay checking"],v:["m","n","y"]},
+ {r:["O‘yin va 3D shaharda mashq","Практика в играх и 3D-городе","Practice through games and a 3D city"],v:["n","m","y"]},
  {r:["Talaffuz va nutq tahlili","Анализ произношения и речи","Pronunciation and speech analysis"],v:["m","m","y"]},
  {r:["Shaxsiy o‘quv reja","Личный план обучения","Personal learning plan"],v:["m","m","y"]},
  {r:["Xato qilishdan qo‘rqmaslik muhiti","Можно ошибаться без стеснения","A safe place to make mistakes"],v:["n","y","y"]}
 ];
 
 var PLANS=[
- {n:"Start",m:0,y:0,f:[["Kuniga 3 daqiqa AI suhbat","3 минуты AI-разговора в день","3 min of AI chat a day"],["Daraja testi","Тест уровня","Placement test"],["Asosiy grammatika va lug‘at","Базовая грамматика и словарь","Core grammar and vocabulary"],["Kunlik maqsad va XP","Ежедневная цель и XP","Daily goal and XP"]],b:{emo:"happy",bg:"#19C2B0"}},
- {n:"Plus",m:89000,y:67000,pop:1,f:[["Kuniga 20 daqiqa AI suhbat","20 минут AI-разговора в день","20 min of AI chat a day"],["Haftasiga 3 ta jonli suhbat","3 живых разговора в неделю","3 live chats a week"],["Speaking tahlili","Анализ речи","Speaking analysis"],["Barcha darslar va mashqlar","Все уроки и упражнения","All lessons and exercises"],["Writing tekshiruvi","Проверка Writing","Writing feedback"]],b:{emo:"star",acc:["headphones"],bg:"#F5B82E"}},
- {n:"Pro",m:159000,y:119000,f:[["Kuniga 45 daqiqa AI suhbat","45 минут AI-разговора в день","45 min of AI chat a day"],["Cheksiz jonli suhbatlar","Безлимитные живые разговоры","Unlimited live chats"],["IELTS va CEFR mock testlar","Пробные тесты IELTS и CEFR","IELTS and CEFR mock tests"],["Talaffuz bahosi","Оценка произношения","Pronunciation scoring"],["Shaxsiy 12 oylik reja","Личный план на 12 месяцев","Personal 12-month plan"]],b:{emo:"cool",acc:["shades"],bg:"#12293D"}}
+ {n:"Start",m:0,y:0,f:[["Barcha darslar, maqola va podkastlar","Все уроки, статьи и подкасты","All lessons, articles and podcasts"],["IELTS markazi va Writing tekshiruvi","Центр IELTS и проверка Writing","IELTS centre and Writing checker"],["O‘yinlar va Kakadu World","Игры и Kakadu World","Games and Kakadu World"],["Daraja testi va shaxsiy reja","Тест уровня и личный план","Placement test and personal plan"],["AI suhbat va jonli sherik, kunlik limit bilan","AI-разговор и живой собеседник с дневным лимитом","AI chat and live partner with a daily limit"]],b:{emo:"happy",bg:"#19C2B0"}},
+ {n:"Plus",m:89000,y:67000,pop:1,f:[["Start tarifidagi hammasi","Всё из тарифа Start","Everything in Start"],["Kuniga 20 daqiqa AI suhbat","20 минут AI-разговора в день","20 min of AI chat a day"],["Jonli sherik uchun ko‘proq vaqt","Больше времени с живым собеседником","More time with live partners"],["O‘z PDF’laringiz uchun ko‘proq joy","Больше места для ваших PDF","More room for your own PDFs"]],b:{emo:"star",acc:["headphones"],bg:"#F5B82E"}},
+ {n:"Pro",m:159000,y:119000,f:[["Plus tarifidagi hammasi","Всё из тарифа Plus","Everything in Plus"],["Kuniga 45 daqiqa AI suhbat","45 минут AI-разговора в день","45 min of AI chat a day"],["Jonli sherik bilan eng uzoq vaqt","Максимум времени с живым собеседником","The most time with live partners"],["50 tagacha PDF","До 50 PDF","Up to 50 PDFs"]],b:{emo:"cool",acc:["shades"],bg:"#12293D"}}
+];
+
+var TOUR=[
+ {k:"speak",ic:"mic",go:"#demo",to:"/speak",n:["Gaplashish","Разговор","Speaking"],h:["Har kuni ovoz chiqarib gapirasiz","Каждый день говорите вслух","You speak out loud every day"],f:[
+  [["AI bilan ovozli suhbat","Голосовой разговор с AI","Voice chat with AI"],["Mikrofonni bosib gapirasiz, Kakadu ovoz bilan javob beradi. Ohangini o‘zingiz tanlaysiz.","Нажимаете на микрофон и говорите, Kakadu отвечает голосом. Тон выбираете сами.","Press the mic and talk, Kakadu answers out loud. You choose the tone."]],
+  [["Jonli sherik","Живой собеседник","Live partner"],["Darajangizga yaqin o‘quvchi bilan 10 daqiqa. Kamera faqat ikkalangiz rozi bo‘lsangiz yonadi.","10 минут с учеником вашего уровня. Камера включается только с согласия обоих.","10 minutes with a learner near your level. Cameras turn on only if you both agree."]],
+  [["Speaking Academy","Speaking Academy","Speaking Academy"],["Avval ibora, keyin suhbat: 36 ta nutq ko‘nikmasi va xatolar daftari.","Сначала фраза, потом разговор: 36 речевых навыков и тетрадь ошибок.","Phrases first, then talk: 36 speaking skills and a mistake notebook."]],
+  [["Kundalik hayotdagi gaplar","Фразы на каждый день","Everyday phrases"],["A0 dan B2 gacha 1000 dan ortiq gap: eshitasiz, yig‘asiz, aytasiz.","Больше 1000 фраз от A0 до B2: слушаете, собираете, произносите.","Over 1,000 phrases from A0 to B2: listen, build, say."]],
+  [["Speaking Uzbek","Speaking Uzbek","Speaking Uzbek"],["Ingliz tili haqida o‘zbekcha so‘raysiz va o‘zbekcha javob olasiz.","Спрашиваете об английском по-узбекски и получаете ответ по-узбекски.","Ask about English in Uzbek and get the answer in Uzbek."]]
+ ]},
+ {k:"lessons",ic:"route",go:"#test",to:"/lessons",n:["Darslar","Уроки","Lessons"],h:["Bugun nima o‘qishni o‘ylab o‘tirmaysiz","Не нужно гадать, что учить сегодня","You never wonder what to study today"],f:[
+  [["Daraja testi","Тест уровня","Placement test"],["Savollar javobingizga qarab qiyinlashadi. Umuman bilmasangiz, testsiz A0 dan boshlaysiz.","Сложность подстраивается под ответы. Если не знаете ничего, начинаете с A0 без теста.","Questions adapt to your answers. Complete beginners skip it and start at A0."]],
+  [["Shaxsiy reja","Личный план","Personal plan"],["Maqsad darajangizgacha kunlik darslar. Yakshanba dam, kun o‘tkazsangiz reja suriladi.","Ежедневные уроки до цели. Воскресенье — отдых, пропустили день — план сдвинется.","Daily lessons up to your goal. Sundays off, and the plan shifts if you miss a day."]],
+  [["Har mavzu olti tomondan","Каждая тема с шести сторон","Every topic from six angles"],["Lug‘at, grammatika, reading, maqola, speaking va listening.","Лексика, грамматика, чтение, статья, разговор и аудирование.","Vocabulary, grammar, reading, an article, speaking and listening."]],
+  [["70% qoidasi","Правило 70%","The 70% rule"],["Keyingi dars mavzuni o‘zlashtirganingizdan keyin ochiladi. Bo‘shliq qolmaydi.","Следующий урок открывается, когда тема усвоена. Пробелов не остаётся.","The next lesson opens once you’ve got the topic. No gaps left behind."]]
+ ]},
+ {k:"learn",ic:"book",go:"#read",to:"/learn",n:["O‘rganish","Учёба","Learn"],h:["O‘qing, tinglang, so‘zlarni unutmang","Читайте, слушайте, не забывайте слова","Read, listen and keep the words"],f:[
+  [["Maqola va hikoyalar","Статьи и рассказы","Articles and stories"],["A0 dan C1 gacha 300 ta matn, ichida detektiv va sarguzasht seriallari ham bor.","300 текстов от A0 до C1, среди них детективные и приключенческие серии.","300 texts from A0 to C1, including detective and adventure series."]],
+  [["Podkastlar","Подкасты","Podcasts"],["YouTube havolasini qo‘shasiz: matni, lug‘ati va testlari tayyorlanadi.","Добавляете ссылку на YouTube и получаете текст, словарь и тесты.","Paste a YouTube link and get the transcript, vocabulary and quizzes."]],
+  [["Lug‘at","Словарь","Vocabulary"],["Saqlangan so‘zlar unutish arafasida takrorga qaytadi.","Сохранённые слова возвращаются, когда вы вот-вот их забудете.","Saved words come back just before you’d forget them."]],
+  [["O‘z PDF’ingiz","Ваш PDF","Your own PDF"],["Kitob yoki matn yuklab, ustiga belgi qo‘yasiz va so‘zlarini olasiz.","Загружаете книгу или текст, делаете пометки и берёте слова.","Upload a book or text, mark it up and collect the words."]]
+ ]},
+ {k:"exam",ic:"cap",go:"#ielts",to:"/exam",n:["IELTS","IELTS","IELTS"],h:["Imtihonni haqiqiy shaklida mashq qiling","Тренируйтесь в формате экзамена","Practise in the real exam format"],f:[
+  [["Listening va Reading","Listening и Reading","Listening and Reading"],["Kompyuterdagi IELTS ko‘rinishi, vaqt va avtomatik tekshiruv.","Вид компьютерного IELTS, таймер и автопроверка.","The computer-delivered layout, a timer and automatic marking."]],
+  [["Writing tekshiruvi","Проверка Writing","Writing checker"],["Task 1 va Task 2: to‘rt mezon, xatolar va izohlar.","Task 1 и Task 2: четыре критерия, ошибки и пояснения.","Task 1 and Task 2: four criteria, mistakes and explanations."]],
+  [["Speaking testi","Тест Speaking","Speaking test"],["Uch qism, ovozli savollar, taxminiy ball va batafsil hisobot.","Три части, вопросы голосом, примерный балл и подробный отчёт.","Three parts, spoken questions, an estimated band and a detailed report."]],
+  [["To‘liq mock","Полный мок","Full mock"],["To‘rt bo‘lim bitta imtihonda, keyin xatolar daftari.","Четыре раздела одним экзаменом, затем тетрадь ошибок.","Four sections in one exam, followed by your mistake notebook."]]
+ ]},
+ {k:"games",ic:"bolt",go:"#games",to:"/games",img:"rush-cover.webp",n:["O‘yinlar","Игры","Games"],h:["So‘zlar o‘yin ichida esda qoladi","Слова запоминаются в игре","Words stick when you play"],f:[
+  [["Kakadu Rush","Kakadu Rush","Kakadu Rush"],["Tarjimalar poygasi: yakka, do‘stlar bilan onlayn va reyting.","Гонка переводов: в одиночку, онлайн с друзьями и с рейтингом.","A translation race: solo, online with friends and ranked."]],
+  [["Word Rescue","Word Rescue","Word Rescue"],["Ta’rif bo‘yicha so‘zni topib, Kakaduni qutqarasiz.","Находите слово по определению и спасаете Kakadu.","Find the word from its definition and rescue Kakadu."]],
+  [["Kakadu Echo","Kakadu Echo","Kakadu Echo"],["Tinglab tushunish o‘yini, 60 ta missiya.","Игра на понимание речи, 60 миссий.","A listening game with 60 missions."]],
+  [["Patlar","Перья","Feathers"],["To‘g‘ri javoblar pat keltiradi, ularga mashina va bezaklar olasiz.","За верные ответы даются перья, на них берёте машины и украшения.","Right answers earn feathers you spend on cars and looks."]]
+ ]},
+ {k:"world",ic:"globe",go:"#world",to:"/world",img:"world-cover.webp",n:["Dunyo","Мир","World"],h:["Real vaziyatlar, xavfsiz joyda","Реальные ситуации в безопасном месте","Real situations in a safe place"],f:[
+  [["Missiyalar","Миссии","Missions"],["50 dan ortiq vaziyat: aeroport, bank, shifokor, ish suhbati.","Больше 50 ситуаций: аэропорт, банк, врач, собеседование.","More than 50 situations: airport, bank, doctor, job interview."]],
+  [["Tirik shahar","Живой город","A living city"],["Har personajning o‘z ovozi bor, shahar yutuqlaringiz bilan o‘sadi.","У каждого персонажа свой голос, а город растёт с вашими успехами.","Every character has a voice, and the city grows as you do."]],
+  [["Detektiv ishlari","Детективные дела","Detective cases"],["Guvohlarga inglizcha savol berib, aybdorni topasiz.","Задаёте свидетелям вопросы по-английски и находите виновного.","Question witnesses in English and find the culprit."]],
+  [["Kakadu uyi","Дом Kakadu","Kakadu’s house"],["Tangalarga xonalarni bezaysiz.","Обставляете комнаты на монеты.","Decorate the rooms with your coins."]]
+ ]},
+ {k:"ai",ic:"bulb",go:"#helper",to:"/ai",n:["Kakadu AI","Kakadu AI","Kakadu AI"],h:["Shaxsiy murabbiy, sizni biladi","Личный тренер, который знает вас","A coach that knows you"],f:[
+  [["Savol-javob","Вопросы и ответы","Questions and answers"],["Qoida, so‘z yoki ibora haqida so‘raysiz. Gap yozsangiz, xatosini topadi.","Спрашивайте о правиле, слове или фразе. Напишите предложение, и он найдёт ошибку.","Ask about a rule, word or phrase. Write a sentence and it finds the mistake."]],
+  [["Bugungi reja","План на сегодня","Today’s plan"],["Natijalaringizga qarab har kuni bir nechta vazifa tanlaydi.","По вашим результатам каждый день подбирает несколько заданий.","Picks a few tasks a day based on your results."]],
+  [["O‘sish xaritasi","Карта роста","Growth map"],["Qaysi mavzu mustahkam, qaysi biri mashq so‘rayotgani ko‘rinib turadi.","Видно, какие темы усвоены, а каким нужна практика.","See which topics are solid and which need practice."]],
+  [["Telegram bot","Telegram-бот","Telegram bot"],["Eslatma, kun so‘zi va mini-testlar chatning o‘zida.","Напоминания, слово дня и мини-тесты прямо в чате.","Reminders, a word of the day and mini quizzes right in the chat."]]
+ ]}
+];
+
+/* ===== World data ===== */
+var FOLK=[
+ {id:"coffee",x:51.3,y:44.3,npc:"mia",n:"Mia",lv:"A1",p:["Qahvaxona","Кофейня","Coffee shop"],q:"Hi there! What can I get you?",tr:["Salom! Nima beray?","Привет! Что вам приготовить?","She is ready to take your order"],
+  t:["Choy buyuring","Закажите чай","Order a tea"],o:["My name is tea.","I’d like a tea, please.","I am like a tea."],a:1,r:"Sure! Small or large?"},
+ {id:"airport",x:76.4,y:49.4,npc:"sofia",n:"Sofia",lv:"A1",p:["Aeroport","Аэропорт","Airport"],q:"Good morning! Where are you flying today?",tr:["Xayrli tong! Bugun qayerga uchasiz?","Доброе утро! Куда летите?","She is checking you in"],
+  t:["Londonga uchayotganingizni ayting","Скажите, что летите в Лондон","Say you are flying to London"],o:["I’m flying to London.","London is a big city.","I flying at London yesterday."],a:0,r:"Lovely! How many suitcases do you have?"},
+ {id:"hotel",x:57.9,y:36.9,npc:"henry",n:"Henry",lv:"A2",p:["Mehmonxona","Отель","Hotel"],q:"Good evening. How can I help you?",tr:["Xayrli kech. Qanday yordam beray?","Добрый вечер. Чем могу помочь?","He is at the reception desk"],
+  t:["Xona band qilganingizni ayting","Скажите, что у вас бронь","Say you have a booking"],o:["I have a restaurant.","I am reservation the room.","I have a reservation."],a:2,r:"Wonderful. Here is your key."},
+ {id:"market",x:60.7,y:51.5,npc:"ben",n:"Ben",lv:"A1",p:["Supermarket","Супермаркет","Supermarket"],q:"Hello! Can I help you?",tr:["Salom! Yordam beraymi?","Здравствуйте! Вам помочь?","He works in the shop"],
+  t:["Sut qayerdaligini so‘rang","Спросите, где молоко","Ask where the milk is"],o:["Where milk is stand?","Where is the milk, please?","Milk is white."],a:1,r:"Of course. It’s next to the bread."},
+ {id:"restaurant",x:57,y:59.5,npc:"luca",n:"Luca",lv:"A1",p:["Restoran","Ресторан","Restaurant"],q:"Good evening! A table for how many?",tr:["Xayrli kech! Necha kishiga stol?","Добрый вечер! Столик на сколько человек?","He is showing people to their seats"],
+  t:["Ikki kishilik stol so‘rang","Попросите столик на двоих","Ask for a table for two"],o:["A table for two, please.","It’s two o’clock.","I have two tables."],a:0,r:"Right this way, please!"},
+ {id:"hospital",x:64.2,y:40,npc:"patel",n:"Dr Patel",lv:"A2",p:["Shifoxona","Больница","Hospital"],q:"Please sit down. What’s the matter?",tr:["O‘tiring. Nima bezovta qilyapti?","Присаживайтесь. Что вас беспокоит?","The doctor wants to know what is wrong"],
+  t:["Boshingiz og‘riyotganini ayting","Скажите, что болит голова","Say you have a headache"],o:["My head is have a pain.","The matter is a table.","I have a headache."],a:2,r:"I see. How long have you had it?"}
+];
+
+var RUSH=[
+ {w:"borrow",a:["qarzga olmoq","брать взаймы","take and give back"],b:[["sotib olmoq","покупать","buy"],["yo‘qotmoq","терять","lose"]]},
+ {w:"weather",a:["ob-havo","погода","sun, rain or snow"],b:[["haftalik","недельный","every week"],["sayohat","путешествие","a journey"]]},
+ {w:"polite",a:["xushmuomala","вежливый","with good manners"],b:[["mashhur","популярный","well known"],["band","занятой","having no time"]]},
+ {w:"heavy",a:["og‘ir","тяжёлый","hard to lift"],b:[["bo‘sh","пустой","with nothing inside"],["tez","быстрый","quick"]]},
+ {w:"decide",a:["qaror qilmoq","решать","make a choice"],b:[["bo‘lishmoq","делиться","give a part"],["yashirmoq","прятать","keep out of sight"]]},
+ {w:"quiet",a:["tinch","тихий","without noise"],b:[["ancha","довольно","more than a little"],["yorug‘","яркий","full of light"]]},
+ {w:"arrive",a:["yetib kelmoq","прибывать","reach a place"],b:[["jo‘namoq","уезжать","leave"],["kutmoq","ждать","stay until it comes"]]},
+ {w:"cheap",a:["arzon","дешёвый","low in price"],b:[["qimmat","дорогой","high in price"],["iflos","грязный","not clean"]]},
+ {w:"brave",a:["jasur","смелый","not afraid"],b:[["dangasa","ленивый","not wanting to work"],["charchagan","усталый","needing rest"]]},
+ {w:"improve",a:["yaxshilamoq","улучшать","make better"],b:[["isbotlamoq","доказывать","show it is true"],["takrorlamoq","повторять","say again"]]}
+];
+var MINI=[["ninja",["So‘z ninja","Ниндзя слов","Word Ninja"]],["rings",["Osmon halqalari","Небесные кольца","Sky Rings"]],["tower",["Gap minorasi","Башня фраз","Sentence Tower"]],["snake",["Harf iloni","Змейка букв","Letter Snake"]],["rhythm",["So‘z ritmi","Ритм слов","Word Rhythm"]],["route",["Yo‘l ko‘rsatkich","Маршрут","Directions"]],["who",["Kim u?","Кто это?","Who is it?"]],["safe",["Seyf kodi","Код сейфа","Safe Code"]],["hive",["Asal uyasi","Улей","Word Hive"]],["storm",["Bo‘ron","Шторм","Storm"]]];
+
+var ESSAY=["Nowadays, many people ",["prefers","prefer",["Ega va kesim mosligi","Согласование с подлежащим","Subject–verb agreement"],["“People” ko‘plik, shuning uchun fe’l -s olmaydi: people prefer.","People — множественное число, поэтому глагол без -s: people prefer.","“People” is plural, so the verb takes no -s: people prefer."]]," to work from home. It ",["give","gives",["Uchinchi shaxs","Третье лицо","Third person"],["“It” bilan Present Simple’da fe’lga -s qo‘shiladi: it gives.","С it в Present Simple добавляется -s: it gives.","With “it”, Present Simple adds -s: it gives."]]," them more free time. ",["In the other hand","On the other hand",["Bog‘lovchi ibora","Связка","Linking phrase"],["Turg‘un ibora: on the other hand. Predlog doim “on”.","Устойчивое выражение: on the other hand. Предлог всегда on.","It’s a fixed phrase: on the other hand. The preposition is always “on”."]],", some workers feel ",["alone","lonely",["So‘z tanlash","Выбор слова","Word choice"],["“Alone” yonida hech kim yo‘qligini bildiradi. Yolg‘izlikdan siqilish esa “lonely”.","Alone — рядом никого нет. Если человеку одиноко, это lonely.","“Alone” means nobody is there. If it makes you sad, the word is “lonely”."]]," because they do not meet their colleagues. In my opinion, companies ",["should to offer","should offer",["Modal fe’l","Модальный глагол","Modal verb"],["“Should”dan keyin “to” ishlatilmaydi: should offer.","После should не ставится to: should offer.","No “to” after “should”: should offer."]]," both options."];
+var CRIT=[["Task Response","6.0",.67],["Coherence and Cohesion","5.5",.61],["Lexical Resource","5.5",.61],["Grammatical Range and Accuracy","5.0",.56]];
+
+var READ=[
+ {lv:"A1",t:"A Weekend in Bukhara",p:"On Saturday morning, Anna visited the Ark, an old *fortress*. Then she walked to the Kalyan Minaret. It is almost fifty metres *tall*. In the afternoon, she sat by Lyabi-Hauz, a *pond* in the old city. On Sunday, she bought a small *carpet* and a ceramic plate.",
+  w:{fortress:["/ˈfɔːtrəs/",["qal’a","крепость","a strong building that protects a city"],"The fortress has thick walls."],tall:["/tɔːl/",["baland","высокий","high from top to bottom"],"My brother is very tall."],pond:["/pɒnd/",["hovuz","пруд","a small area of still water"],"There are ducks on the pond."],carpet:["/ˈkɑːpɪt/",["gilam","ковёр","a thick cloth that covers a floor"],"We have a red carpet in the living room."]}},
+ {lv:"A2",t:"Street Food Around the World",p:"In Uzbekistan, one of the most popular street foods is samsa. These *pastries* are filled with meat and onion and baked on the hot walls of a *clay* oven called a tandoor. In Mexico, people eat tacos with *spicy* sauce. In Thailand, you can buy pad thai. These *fried* noodles are cooked in less than two minutes.",
+  w:{pastries:["/ˈpeɪstriz/",["xamirli pishiriqlar","выпечка","baked foods, often with a filling"],"I bought a cheese pastry for breakfast."],clay:["/kleɪ/",["loy","глина","soft earth that becomes hard when baked"],"The children made pots from clay."],spicy:["/ˈspaɪsi/",["achchiq","острый","having a hot, strong taste"],"I don’t like spicy food."],fried:["/fraɪd/",["qovurilgan","жареный","cooked in hot oil"],"I’ll have fried eggs, please."]}},
+ {lv:"B1",t:"Farms in the City",p:"Some people grow tomatoes and *herbs* on balconies, while neighbourhoods create gardens on empty land. A more high-tech version is the vertical farm. Here, plants grow indoors in *stacked* layers. Instead of soil, their roots sit in water containing *nutrients*. In Singapore, the government has encouraged rooftop farms because the country *imports* most of its food.",
+  w:{herbs:["/hɜːbz/",["ko‘katlar","пряные травы","plants used to add flavour to food"],"Add some fresh herbs to the salad."],stacked:["/stækt/",["ustma-ust terilgan","сложенный ярусами","arranged one on top of another"],"The boxes were stacked against the wall."],nutrients:["/ˈnjuːtriənts/",["oziq moddalar","питательные вещества","what living things need to grow"],"Vegetables are full of nutrients."],imports:["/ɪmˈpɔːts/",["import qiladi","импортирует","buys from another country"],"We import tea from India."]}}
+];
+
+var ASK=[
+ {q:["“I am agree” to‘g‘rimi?","«I am agree» — правильно?","Is “I am agree” correct?"],a:["<p><i>I <s>am</s> agree</i> → <i>I agree</i></p><p>“Agree” fe’l, sifat emas. Shuning uchun oldiga “am” qo‘yilmaydi.</p>","<p><i>I <s>am</s> agree</i> → <i>I agree</i></p><p>Agree — глагол, а не прилагательное, поэтому am перед ним не нужен.</p>","<p><i>I <s>am</s> agree</i> → <i>I agree</i></p><p>“Agree” is a verb, not an adjective, so it doesn’t need “am”.</p>"]},
+ {q:["since va for farqi nima?","Чем отличаются since и for?","since or for?"],a:["<table><tr><td>since</td><td>boshlangan payt: <i>since 2020</i></td></tr><tr><td>for</td><td>davomiylik: <i>for six years</i></td></tr></table><p><i>I have lived here since 2020.</i></p>","<table><tr><td>since</td><td>с какого момента: <i>since 2020</i></td></tr><tr><td>for</td><td>как долго: <i>for six years</i></td></tr></table><p><i>I have lived here since 2020.</i></p>","<table><tr><td>since</td><td>the starting point: <i>since 2020</i></td></tr><tr><td>for</td><td>the length: <i>for six years</i></td></tr></table><p><i>I have lived here since 2020.</i></p>"]},
+ {q:["Bugun nima qilay?","Что мне делать сегодня?","What should I do today?"],a:["<p>Namuna reja, taxminan 20 daqiqa:</p><table><tr><td>5 daq</td><td>12 ta so‘zni takrorlash</td></tr><tr><td>10 daq</td><td>Past Simple bo‘yicha dars</td></tr><tr><td>5 daq</td><td>Speaking: bitta savolga javob</td></tr></table>","<p>Пример плана, около 20 минут:</p><table><tr><td>5 мин</td><td>повторить 12 слов</td></tr><tr><td>10 мин</td><td>урок по Past Simple</td></tr><tr><td>5 мин</td><td>Speaking: ответ на один вопрос</td></tr></table>","<p>A sample plan, about 20 minutes:</p><table><tr><td>5 min</td><td>review 12 words</td></tr><tr><td>10 min</td><td>the Past Simple lesson</td></tr><tr><td>5 min</td><td>Speaking: answer one question</td></tr></table>"]}
+];
+var TG=[
+ {c:"/today",a:["Bugun 18 / 50 XP. Keyingi qadam: “Past Simple” darsi, 10 daqiqa.","Сегодня 18 / 50 XP. Дальше: урок «Past Simple», 10 минут.","Today: 18 / 50 XP. Next step: the Past Simple lesson, 10 minutes."]},
+ {c:"/review",a:["<b>reliable</b><br>Eslaysizmi? Javobni ko‘ring va o‘zingizni baholang.","<b>reliable</b><br>Помните? Откройте ответ и оцените себя.","<b>reliable</b><br>Remember it? Check the answer and rate yourself."]},
+ {c:"/quiz",a:["1 / 5. She ___ to school every day.<br>go · goes · going","1 / 5. She ___ to school every day.<br>go · goes · going","1 / 5. She ___ to school every day.<br>go · goes · going"]},
+ {c:"/word",a:["Kun so‘zi: <b>commute</b> /kəˈmjuːt/, ishga qatnamoq. <br>I commute by metro.","Слово дня: <b>commute</b> /kəˈmjuːt/, ездить на работу. <br>I commute by metro.","Word of the day: <b>commute</b> /kəˈmjuːt/, travel to work. <br>I commute by metro."]},
+ {c:"/stats",a:["Seriya: 7 kun. Bu hafta 214 XP, 31 ta so‘z takrorlandi.","Серия: 7 дней. За неделю 214 XP, повторено 31 слово.","Streak: 7 days. This week: 214 XP, 31 words reviewed."]}
 ];
 
 var FAQ=[
  {q:["Kakadu English nima?","Что такое Kakadu English?","What is Kakadu English?"],a:["Kakadu English (kakaduenglish.uz) — ingliz tilini onlayn o‘rganish platformasi. Unda AI ustoz bilan ovozli suhbat, jonli suhbatdoshlar, grammatika, lug‘at, speaking tahlili hamda IELTS va CEFR tayyorgarligi bor. Tushuntirishlar o‘zbek va rus tilida.","Kakadu English (kakaduenglish.uz) — онлайн-платформа для изучения английского: голосовые разговоры с AI-наставником, живые собеседники, грамматика, словарь, анализ речи и подготовка к IELTS и CEFR. Объяснения на узбекском и русском.","Kakadu English (kakaduenglish.uz) is an online platform for learning English: voice chats with an AI tutor, live conversation partners, grammar, vocabulary, speaking analysis, and IELTS and CEFR prep, with explanations in Uzbek and Russian."]},
  {q:["Kakadu kimlar uchun?","Для кого Kakadu?","Who is Kakadu for?"],a:["Boshlang‘ich darajadan C1 gacha bo‘lgan hamma uchun: talabalar, mutaxassislar, imtihonga tayyorlanuvchilar va gapirishdan qo‘rqadiganlar.","Для всех от начального уровня до C1: студентов, специалистов, тех, кто готовится к экзамену, и тех, кто боится говорить.","Anyone from beginner to C1: students, professionals, exam takers and people who are shy about speaking."]},
- {q:["AI ustoz o‘zbek tilini tushunadimi?","AI-наставник понимает узбекский?","Does the AI tutor understand Uzbek?"],a:["Ha. Kakadu inglizcha gaplashadi, kerak bo‘lsa o‘zbek yoki rus tilida tushuntiradi. Do‘stona yoki rasmiy uslubni o‘zingiz tanlaysiz.","Да. Kakadu говорит по-английски, а при необходимости объясняет по-узбекски или по-русски. Дружеский или официальный стиль — на ваш выбор.","Yes. Kakadu speaks English and explains in Uzbek or Russian when needed. You choose a friendly or formal style."]},
+ {q:["AI ustoz o‘zbek tilini tushunadimi?","AI-наставник понимает узбекский?","Does the AI tutor understand Uzbek?"],a:["Ha. Kakadu inglizcha gaplashadi, kerak bo‘lsa o‘zbek yoki rus tilida tushuntiradi. Ohangini o‘zingiz tanlaysiz: do‘stona, jahldor, romantik yoki oddiy.","Да. Kakadu говорит по-английски, а при необходимости объясняет по-узбекски или по-русски. Тон выбираете сами: дружеский, сердитый, романтичный или обычный.","Yes. Kakadu speaks English and explains in Uzbek or Russian when needed. You choose the tone: friendly, grumpy, romantic or neutral."]},
  {q:["Jonli suhbatlar qanday ishlaydi?","Как работают живые разговоры?","How do live chats work?"],a:["Navbatga qo‘shilasiz, Kakadu darajangiz va qiziqishlaringizga mos suhbatdosh topadi. 10 daqiqa gaplashasiz, so‘ng bir-biringizni baholaysiz.","Вы встаёте в очередь, Kakadu подбирает собеседника по уровню и интересам. 10 минут разговора, затем взаимная оценка.","You join a queue and Kakadu finds a partner who matches your level and interests. You talk for 10 minutes, then rate each other."]},
  {q:["Ingliz tilini qancha vaqtda o‘rganish mumkin?","Сколько времени нужно, чтобы выучить английский?","How long does it take to learn English?"],a:["Cambridge baholashicha, B1 darajaga yetish uchun taxminan 350–400 soat yo‘naltirilgan o‘qish kerak. Kakadu bilan har kuni mashq qilsangiz, gapirish ancha erta yengillashadi.","По оценке Cambridge, для уровня B1 нужно около 350–400 часов направленного обучения. С ежедневной практикой в Kakadu говорить становится легче гораздо раньше.","Cambridge estimates about 350–400 guided learning hours to reach B1. With daily practice on Kakadu, speaking gets easier much sooner."]},
  {q:["Onlayn ingliz tili darslari o‘quv markazidan nimasi bilan farq qiladi?","Чем онлайн-занятия отличаются от учебного центра?","How is learning online different from a language centre?"],a:["Kakadu’da har kuni gapirasiz, guruhda esa bir darsda gapirishga bir-ikki daqiqa tegadi. Jadval sizga moslashadi, yo‘lga vaqt ketmaydi va narxi arzonroq.","В Kakadu вы говорите каждый день, а в группе на разговор за урок уходит пара минут. Расписание подстраивается под вас, не нужно ездить, и это дешевле.","On Kakadu you speak every day, while a group class gives you a minute or two to talk. The schedule fits you, there’s no commute, and it costs less."]},
  {q:["Ingliz tilini noldan boshlasa bo‘ladimi?","Можно начать английский с нуля?","Can I start English from zero?"],a:["Ha. Kakadu A1 darajadan boshlaydi: alifbo, birinchi so‘zlar va oddiy gaplar o‘zbek tilida tushuntiriladi, AI esa birinchi kundanoq siz bilan sodda gaplar bilan gaplashadi.","Да. Kakadu начинает с уровня A1: алфавит, первые слова и простые фразы объясняются на русском, а AI говорит с вами простыми предложениями с первого дня.","Yes. Kakadu starts at A1: the alphabet, first words and simple phrases are explained in your language, and the AI talks with you in simple sentences from day one."]},
- {q:["CEFR (Multilevel) imtihoniga tayyorlansa bo‘ladimi?","Можно подготовиться к CEFR (Multilevel)?","Can I prepare for the CEFR (Multilevel) exam?"],a:["Ha. Platformada CEFR formatidagi Speaking, Writing, Listening va Reading topshiriqlari hamda sinov testlari bor. B2 va C1 sertifikatlari grant va ish uchun muhim.","Да. На платформе есть задания Speaking, Writing, Listening и Reading в формате CEFR и пробные тесты. Сертификаты B2 и C1 важны для грантов и работы.","Yes. The platform has CEFR-format Speaking, Writing, Listening and Reading tasks and mock tests. B2 and C1 certificates matter for grants and jobs."]},
- {q:["Bepul foydalansa bo‘ladimi?","Можно пользоваться бесплатно?","Can I use it for free?"],a:["Ha. Bepul tarifda kuniga bir necha daqiqa AI suhbat, daraja testi va asosiy darslar bor.","Да. В бесплатном тарифе есть несколько минут AI-разговора в день, тест уровня и базовые уроки.","Yes. The free plan includes a few minutes of AI chat a day, the placement test and core lessons."]},
+ {q:["CEFR (Multilevel) imtihoniga tayyorlansa bo‘ladimi?","Можно подготовиться к CEFR (Multilevel)?","Can I prepare for the CEFR (Multilevel) exam?"],a:["Ha, asosni shu yerda quryasiz: darslar, matnlar va daraja testi CEFR bo‘yicha A0 dan C1 gacha tartiblangan, Speaking va Writing esa har kuni mashq qilinadi. To‘liq imtihon formatidagi mock hozircha IELTS uchun.","Да, базу можно построить здесь: уроки, тексты и тест уровня идут по CEFR от A0 до C1, а Speaking и Writing тренируются каждый день. Полный мок в формате экзамена пока есть для IELTS.","Yes, you can build the foundation here: lessons, texts and the placement test follow the CEFR from A0 to C1, with daily Speaking and Writing practice. The full exam-format mock is currently for IELTS."]},
+ {q:["Bepul foydalansa bo‘ladimi?","Можно пользоваться бесплатно?","Can I use it for free?"],a:["Ha. Darslar, maqolalar, podkastlar, IELTS markazi, Writing tekshiruvi, o‘yinlar va Kakadu World bepul. AI bilan ovozli suhbat va jonli sherik uchun kunlik vaqt chegarasi bor.","Да. Уроки, статьи, подкасты, центр IELTS, проверка Writing, игры и Kakadu World бесплатны. У голосового AI и живых собеседников есть дневной лимит времени.","Yes. Lessons, articles, podcasts, the IELTS centre, the Writing checker, games and Kakadu World are free. AI voice chat and live partners have a daily time limit."]},
  {q:["Qaysi qurilmalarda ishlaydi?","На каких устройствах работает?","Which devices does it work on?"],a:["Kompyuter va telefonda, brauzer orqali. Eng yaxshi natija uchun quloqchin bilan gaplashing.","На компьютере и телефоне, через браузер. Для лучшего результата используйте наушники.","On computer and phone, right in the browser. Headphones give the best results."]},
- {q:["Ovozim saqlanadimi?","Сохраняется ли мой голос?","Is my voice recorded?"],a:["Ovoz yozuvlari faqat sizning roziligingiz bilan saqlanadi. Ularni sozlamalarda istalgan vaqtda o‘chirishingiz mumkin.","Записи голоса сохраняются только с вашего согласия. Их можно удалить в настройках в любой момент.","Voice recordings are kept only with your consent, and you can delete them in settings at any time."]},
- {q:["IELTS ga tayyorlanish mumkinmi?","Можно подготовиться к IELTS?","Can I prepare for IELTS?"],a:["Ha. Imtihon formatidagi Speaking va Writing topshiriqlari, mock testlar va AI bahosi mavjud.","Да. Есть задания Speaking и Writing в формате экзамена, пробные тесты и оценка AI.","Yes. There are exam-format Speaking and Writing tasks, mock tests and AI scoring."]}
+ {q:["Ovozim saqlanadimi?","Сохраняется ли мой голос?","Is my voice recorded?"],a:["Speaking testidagi javoblaringiz natijani qayta tinglashingiz uchun saqlanadi va 90 kundan keyin avtomatik o‘chiriladi.","Ответы из теста Speaking сохраняются, чтобы вы могли их переслушать, и автоматически удаляются через 90 дней.","Your Speaking test answers are kept so you can listen back to them, and they are deleted automatically after 90 days."]},
+ {q:["IELTS ga tayyorlanish mumkinmi?","Можно подготовиться к IELTS?","Can I prepare for IELTS?"],a:["Ha. Listening va Reading kompyuter formatida, Writing to‘rt mezon bo‘yicha tekshiriladi, Speaking testi ovozli savollar bilan o‘tadi. To‘rttasini bitta mock qilib ham topshirasiz. Ballar taxminiy.","Да. Listening и Reading в компьютерном формате, Writing проверяется по четырём критериям, Speaking проходит с голосовыми вопросами. Можно сдать всё одним моком. Баллы ориентировочные.","Yes. Listening and Reading use the computer format, Writing is checked against four criteria, and the Speaking test asks questions out loud. You can also take all four as one mock. Scores are estimates."]},
+ {q:["Kakadu World nima?","Что такое Kakadu World?","What is Kakadu World?"],a:["Brauzerda ochiladigan 3D shahar. Kakadu bilan qahvaxona, aeroport, shifoxona kabi joylarga kirib, personajlar bilan inglizcha gaplashasiz. 50 dan ortiq missiya, 6 ta detektiv ishi va 15 ta kichik o‘yin bor. Kuchsiz qurilmada grafika o‘zi yengillashadi.","3D-город прямо в браузере. Вместе с Kakadu вы заходите в кофейню, аэропорт, больницу и говорите с персонажами по-английски. Больше 50 миссий, 6 детективных дел и 15 мини-игр. На слабых устройствах графика упрощается сама.","A 3D city that opens in your browser. With Kakadu you walk into the café, the airport or the hospital and talk to characters in English. There are more than 50 missions, 6 detective cases and 15 mini games. Graphics scale down on slower devices."]}
 ];
 
 /* ===== Helpers ===== */
@@ -1503,7 +1968,7 @@ function applyStatic(){
   $$("[data-t]").forEach(function(el){var v=t(el.getAttribute("data-t")); if(v) el.textContent=v;});
   $$("[data-th]").forEach(function(el){var v=t(el.getAttribute("data-th")); if(v) el.innerHTML=v;});
   $$(".langs button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===lang));});
-  $$(".to-app").forEach(function(a){a.setAttribute("href",PLATFORM_URL);});
+  $$(".to-app").forEach(function(a){a.setAttribute("href",appUrl(a.getAttribute("data-to")));});
   var hl=$(".hero .hl"); if(hl) requestAnimationFrame(function(){requestAnimationFrame(function(){hl.classList.add("go");});});
 }
 
@@ -1554,13 +2019,179 @@ function renderPain(){
   bubble($("#painSay"),tr(painOn?PAIN_SAY.a:PAIN_SAY.b));
 }
 
-/* ===== Feature bars ===== */
-function renderFBars(){
-  var v=[["b_pron",86],["b_gram",72],["b_flu",79],["b_voc",68]];
-  $("#fBars").innerHTML=v.map(function(x){return '<div class="bar"><span>'+t(x[0])+'</span><span class="t"><i style="--v:'+x[1]+'%"></i></span><b>'+x[1]+'</b></div>';}).join("");
+/* ===== Platform tour ===== */
+var ti=0, IMG="/assets/platform/";
+var PARTS=[["Lug‘at","Лексика","Vocabulary"],["Grammatika","Грамматика","Grammar"],["Reading","Чтение","Reading"],["Maqola","Статья","Article"],["Speaking","Разговор","Speaking"],["Listening","Аудирование","Listening"]];
+function tourVis(T0){
+  var k=T0.k, s="", i;
+  if(T0.img) return '<div class="tv"><img class="full" src="'+IMG+T0.img+'" width="960" height="480" alt="" decoding="async"></div>';
+  if(k==="speak"){
+    var hs=[.3,.55,.8,.45,1,.7,.35,.9,.6,.4,.75,1,.5,.85,.3,.65,.95,.45,.7,.35,.5];
+    for(i=0;i<hs.length;i++) s+='<i style="--h:'+hs[i]+';--i:'+i+'"></i>';
+    return '<div class="tv pad"><div class="v-tones">'+[["Do‘stona","Дружеский","Friendly"],["Jahldor","Сердитый","Grumpy"],["Romantik","Романтичный","Romantic"],["Oddiy","Обычный","Neutral"]].map(function(x,n){return '<span'+(n?'':' class="on"')+'>'+tr(x)+'</span>';}).join("")+'</div><div class="v-wave" aria-hidden="true">'+s+'</div><div class="v-line">I <s>am agree</s> <b>agree</b> with you!<small>'+tr(["Agree fe’l, oldiga “am” kerak emas.","Agree — глагол, am не нужен.","“Agree” is a verb, no “am” needed."])+'</small></div></div>';
+  }
+  if(k==="lessons"){
+    var pc=[92,84,71,40,0,0];
+    return '<div class="tv pad"><ol class="v-path">'+PARTS.map(function(x,n){var c=n<3?"done":n===3?"now":"";return '<li class="'+c+'"><i>'+(n<3?icon("check"):n===3?icon("play"):n+1)+'</i>'+tr(x)+'<em>'+(pc[n]?pc[n]+"%":"")+'</em></li>';}).join("")+'</ol></div>';
+  }
+  if(k==="learn"){
+    return '<div class="tv pad"><div class="v-pod"><span class="pl">'+icon("play")+'</span><div><b>How habits are made</b><small>B1 · 12:40</small></div></div><div class="v-track"><i></i></div><div class="v-line">Small steps <b>add up</b> over time.<small>add up: '+tr(["yig‘ilib boradi","складываться","grow into something bigger"])+'</small></div><div class="v-srs">'+[1,3,7,16,35].map(function(d,n){return '<span'+(n===1?' class="on"':'')+'>'+d+'<small>'+tr(["kun","дн.","days"])+'</small></span>';}).join("")+'</div></div>';
+  }
+  if(k==="exam"){
+    for(i=1;i<=20;i++) s+='<i class="'+(i<12?"a":i===12?"n":"")+'">'+i+'</i>';
+    return '<div class="tv pad"><div class="v-exam-top"><span>Reading · Passage 1</span><span class="cl">41:26</span></div><div class="v-exam-q" lang="en">The library was built in <u>1908</u> and later became a <u class="e">&nbsp;</u> for young artists.</div><div class="v-pal" aria-hidden="true">'+s+'</div></div>';
+  }
+  return '<div class="tv pad"><div class="v-ask">'+tr(ASK[1].q)+'</div><div class="v-line"><b>since</b> + '+tr(["boshlangan payt","момент начала","a starting point"])+'<small>I have lived here since 2020.</small></div><div class="v-line"><b>for</b> + '+tr(["davomiylik","длительность","a length of time"])+'<small>I have lived here for six years.</small></div></div>';
 }
-var miniSec=600;
-function tickMini(){ if(REDUCED) return; setInterval(function(){miniSec=miniSec<=0?600:miniSec-1;var m=Math.floor(miniSec/60),s=miniSec%60;$("#miniClock").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;},1000); }
+function renderTour(swap){
+  $("#tourTabs").innerHTML=TOUR.map(function(x,i){return '<button type="button" role="tab" id="tt-'+x.k+'" aria-controls="tourPanel" aria-selected="'+(i===ti)+'" tabindex="'+(i===ti?0:-1)+'" data-i="'+i+'">'+icon(x.ic)+tr(x.n)+'</button>';}).join("");
+  var X=TOUR[ti], p=$("#tourPanel");
+  p.classList.remove("tour-all","swap");
+  p.innerHTML='<div><h3>'+tr(X.h)+'</h3><ul class="tl">'+X.f.map(function(f){return '<li><b>'+tr(f[0])+'</b><span>'+tr(f[1])+'</span></li>';}).join("")+'</ul><a class="tour-go" href="'+X.go+'">'+t("tour_more")+icon("arrow")+'</a></div>'+tourVis(X);
+  p.setAttribute("aria-labelledby","tt-"+X.k);
+  if(swap){ void p.offsetWidth; p.classList.add("swap"); }
+}
+function initTour(){
+  var box=$("#tourTabs");
+  function go(i,focus){ ti=(i+TOUR.length)%TOUR.length; renderTour(true); var b=box.children[ti]; if(focus) b.focus({preventScroll:true}); if(box.scrollWidth>box.clientWidth) box.scrollTo({left:b.offsetLeft-(box.clientWidth-b.offsetWidth)/2,behavior:REDUCED?"auto":"smooth"}); }
+  box.addEventListener("click",function(e){var b=e.target.closest("button"); if(b) go(+b.getAttribute("data-i"));});
+  box.addEventListener("keydown",function(e){var d=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:(e.key==="ArrowUp"||e.key==="ArrowLeft")?-1:0; if(d){e.preventDefault();go(ti+d,true);}});
+}
+
+/* ===== Kakadu World ===== */
+var fi=0, met={};
+function renderPins(){
+  $("#wdPins").innerHTML=FOLK.map(function(f,i){return '<button class="pin'+(met[f.id]?" ok":"")+'" type="button" style="left:'+f.x+'%;top:'+f.y+'%" data-i="'+i+'" aria-pressed="'+(i===fi)+'" aria-label="'+f.n+', '+tr(f.p)+'"><img src="'+IMG+'npc-'+f.npc+'.webp" width="160" height="160" loading="lazy" alt=""><span>'+tr(f.p)+'</span></button>';}).join("");
+}
+function renderFolk(swap){
+  var f=FOLK[fi], c=$("#wdCard"), n=Object.keys(met).length;
+  c.innerHTML='<div class="wd-sc"><img src="'+IMG+'place-'+f.id+'.webp" width="720" height="405" loading="lazy" decoding="async" alt="'+f.n+'"><span class="lvl">'+f.lv+' · '+tr(f.p)+'</span><span class="stars">★ '+n+' / '+FOLK.length+'</span></div><div class="wd-b">'+
+    '<div class="wd-say"><button type="button" data-say="'+f.q+'" aria-label="Play">'+icon("speaker")+'</button><div><span lang="en">'+f.q+'</span><small>'+tr(f.tr)+'</small></div></div>'+
+    '<p class="wd-task"><b>'+t("w_pick")+':</b> '+tr(f.t)+'</p><div class="wd-opts" lang="en">'+f.o.map(function(o,i){return '<button type="button" data-o="'+i+'">'+o+'</button>';}).join("")+'</div><div class="wd-fb" id="wdFb"></div></div>';
+  c.classList.remove("swap"); if(swap){ void c.offsetWidth; c.classList.add("swap"); }
+}
+function initWorld(){
+  $("#wdPins").addEventListener("click",function(e){var b=e.target.closest(".pin"); if(!b) return; fi=+b.getAttribute("data-i"); renderPins(); renderFolk(true);});
+  $("#wdCard").addEventListener("click",function(e){
+    var s=e.target.closest("[data-say]"); if(s){ speak(s.getAttribute("data-say")); return; }
+    if(e.target.closest("#wdNext")){ var k=0; do{ fi=(fi+1)%FOLK.length; k++; }while(met[FOLK[fi].id]&&k<FOLK.length); renderPins(); renderFolk(true); return; }
+    var b=e.target.closest("[data-o]"); if(!b||b.disabled) return;
+    var f=FOLK[fi], fb=$("#wdFb");
+    if(+b.getAttribute("data-o")!==f.a){ b.classList.add("miss"); b.disabled=true; fb.className="wd-fb bad"; fb.textContent=t("w_bad"); return; }
+    met[f.id]=1; var all=Object.keys(met).length===FOLK.length;
+    $$("#wdCard [data-o]").forEach(function(x){x.disabled=true; x.classList.remove("miss");}); b.classList.add("ok");
+    $("#wdCard .stars").textContent="★ "+Object.keys(met).length+" / "+FOLK.length;
+    fb.className="wd-fb good"; fb.innerHTML=all?t("w_all"):'<span lang="en">“'+f.r+'”</span>';
+    fb.insertAdjacentHTML("afterend",all?'<a class="btn btn-dark btn-sm to-app" href="'+appUrl("/world")+'"><span>'+t("w_cta")+'</span><span class="dot">'+icon("arrow")+'</span></a>':'<button class="btn btn-dark btn-sm" type="button" id="wdNext"><span>'+t("w_next")+'</span><span class="dot">'+icon("arrow")+'</span></button>');
+    renderPins(); speak(f.r);
+    if(all){ var r=$("#wdCard").getBoundingClientRect(); confetti(r.left+r.width/2,r.top+90); }
+  });
+}
+
+/* ===== Kakadu Rush (mini) ===== */
+var rs={on:false,q:[],i:0,ok:0,coins:0,combo:0,lock:true,lane:1};
+function mixed(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;} return a;}
+function rushLane(n){ rs.lane=n; var w=$("#rush").clientWidth, car=$("#rushCar"); car.style.setProperty("--lx",Math.round((n-1)*w*(w<760?.31:.29))+"px"); }
+function rushHud(){ $("#rushCoins").textContent=rs.coins; $("#rushNo").textContent=Math.min(rs.i+1,6)+" / 6"; }
+function rushAsk(){
+  var Q=rs.q[rs.i], g=$("#rushGates"), o=mixed([[Q.a,1],[Q.b[0],0],[Q.b[1],0]]);
+  rushHud(); $("#rushWord").textContent=Q.w; rs.lock=false;
+  g.innerHTML=o.map(function(x,n){return '<button type="button" class="gate" data-l="'+n+'" data-ok="'+x[1]+'"><b>'+tr(x[0])+'</b></button>';}).join("");
+  if(!REDUCED&&g.animate) g.animate([{transform:"scale(.42)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+}
+function rushPick(b){
+  if(rs.lock||!rs.on||!b) return; rs.lock=true;
+  var my=rs.run, ok=b.getAttribute("data-ok")==="1", car=$("#rushCar"), g=$("#rushGates"), pl=$("#rushPlus");
+  rushLane(+b.getAttribute("data-l"));
+  $$(".gate",g).forEach(function(x){x.disabled=true; if(x.getAttribute("data-ok")==="1") x.classList.add("ok"); else if(x===b) x.classList.add("miss");});
+  if(ok){ rs.ok++; rs.combo++; var add=10*Math.min(rs.combo,3); rs.coins+=add; pl.textContent="+"+add+(rs.combo>1?"  ×"+Math.min(rs.combo,3):""); }
+  else { rs.combo=0; car.classList.remove("hit"); void car.offsetWidth; car.classList.add("hit"); }
+  if(ok&&!REDUCED&&pl.animate) pl.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none",offset:.25},{opacity:1,offset:.7},{opacity:0,transform:"translateY(-34px)"}],{duration:1000,easing:"ease-out"});
+  var wait=ok?430:1250;
+  setTimeout(function(){
+    if(my!==rs.run) return;
+    if(!REDUCED&&g.animate) g.animate([{transform:"scale(1)",opacity:1},{transform:"scale(2.6)",opacity:0}],{duration:360,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=function(){this.cancel();};
+    setTimeout(function(){ if(my!==rs.run) return; g.innerHTML=""; rs.i++; if(rs.i>=6) rushEnd(); else { rushLane(1); rushAsk(); } },REDUCED?0:350);
+  },wait);
+}
+function rushOver(end){
+  var o=$("#rushOver"); o.hidden=false;
+  o.innerHTML='<div><h3>'+t(end?"gm_end":"gm_start")+'</h3><p>'+(end?'<b>'+rs.ok+' / 6</b> '+t("gm_endd"):t("gm_startd"))+'</p><div class="hero-ctas"><button class="btn btn-lagoon" type="button" id="rushGo"><span>'+t(end?"gm_again":"gm_go")+'</span><span class="dot">'+icon(end?"refresh":"play")+'</span></button>'+(end?'<a class="btn btn-ghost to-app" style="color:#fff;box-shadow:inset 0 0 0 2px #9FBCCB" href="'+appUrl("/games/kakadu-rush")+'">'+t("gm_full")+'</a>':'')+'</div></div>';
+  $("#rushGo").addEventListener("click",rushStart);
+}
+function rushStart(){
+  rs={on:true,q:mixed(RUSH).slice(0,6),i:0,ok:0,coins:0,combo:0,lock:true,lane:1,run:(rs.run||0)+1};
+  $("#rushOver").hidden=true; $("#rush").classList.add("run"); rushLane(1); rushAsk(); $("#rush").focus({preventScroll:true});
+}
+function rushEnd(){
+  rs.on=false; rs.i=5; rushHud(); $("#rush").classList.remove("run"); rushLane(1); rushOver(true);
+  if(rs.ok>=5){ var r=$("#rush").getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/3); }
+}
+function renderGames(){
+  $("#miniList").innerHTML=MINI.map(function(m){return '<li><img src="'+IMG+'game-'+m[0]+'.webp" width="400" height="225" loading="lazy" decoding="async" alt="">'+tr(m[1])+'</li>';}).join("");
+  rs.on=false; rs.run=(rs.run||0)+1; rs.i=0; rs.coins=0; $("#rushGates").innerHTML=""; $("#rush").classList.remove("run"); $("#rushWord").textContent="weather"; rushHud(); rushOver(false);
+}
+function initRush(){
+  // yo'l chiziqlari: gorizont nuqtasidan kattalashib keladi (faqat transform/opacity)
+  var s=""; for(var i=0;i<5;i++) s+='<svg viewBox="0 0 1600 660" preserveAspectRatio="xMidYMid slice" style="animation-delay:'+(-i*.38)+'s"><path d="M610 440L632 440L572 540L542 540ZM968 440L990 440L1058 540L1028 540Z" fill="#AEBBC3"/></svg>';
+  $("#rushLines").innerHTML=s;
+  var box=$("#rush");
+  $("#rushGates").addEventListener("click",function(e){rushPick(e.target.closest(".gate"));});
+  $("#rushSay").addEventListener("click",function(){speak($("#rushWord").textContent);});
+  box.addEventListener("keydown",function(e){var n={"1":0,"2":1,"3":2,ArrowLeft:0,ArrowDown:1,ArrowUp:1,ArrowRight:2}[e.key]; if(n==null||!rs.on) return; e.preventDefault(); rushPick($$(".gate",box)[n]);});
+  if(window.IntersectionObserver) new IntersectionObserver(function(es){ box.classList.toggle("run",es[0].isIntersecting&&rs.on); }).observe(box);
+  window.addEventListener("resize",function(){rushLane(rs.lane);});
+}
+
+/* ===== IELTS Writing ===== */
+var fixd={}, eSel=-1;
+function renderEssay(){
+  var n=0;
+  $("#essay").innerHTML=ESSAY.map(function(x){ if(typeof x==="string") return x; var i=n++; return '<button type="button" class="err'+(fixd[i]?" fixed":"")+'" data-i="'+i+'" aria-pressed="'+(i===eSel)+'">'+(fixd[i]?x[1]:x[0])+'</button>'; }).join("");
+  var errs=ESSAY.filter(function(x){return typeof x!=="string";}), c=Object.keys(fixd).length, b=$("#errBox");
+  $("#ieCount").textContent=c+" / "+errs.length+" "+t("ie_fixed");
+  if(eSel<0) b.innerHTML='<b>'+t("ie_start")+'</b><span>'+t("ie_startd")+'</span>';
+  else { var E=errs[eSel]; b.innerHTML='<b><s>'+E[0]+'</s> → '+E[1]+'</b><span><strong>'+tr(E[2])+'.</strong> '+tr(E[3])+'</span>'+(c===errs.length?'<span><strong>'+t("ie_done")+'</strong> '+t("ie_doned")+'</span>':''); }
+  $("#crit").innerHTML=CRIT.map(function(x){return '<div><span>'+x[0]+'</span><em>'+x[1]+'</em><i style="--v:'+x[2]+'"></i></div>';}).join("");
+}
+function initEssay(){ $("#essay").addEventListener("click",function(e){var b=e.target.closest(".err"); if(!b) return; eSel=+b.getAttribute("data-i"); fixd[eSel]=1; renderEssay(); var n=$$("#essay .err")[eSel]; if(n) n.focus({preventScroll:true});}); }
+
+/* ===== Reader ===== */
+var rl=0, rw="fortress", book=[];
+function renderRead(){
+  var R=READ[rl], W=R.w[rw];
+  $("#rdLv").innerHTML=READ.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===rl)+'">'+x.lv+'</button>';}).join("");
+  $("#rdBody").innerHTML='<h3>'+R.t+'</h3><p>'+R.p.replace(/\*([^*]+)\*/g,function(a,w){return '<button type="button" class="tapw" data-w="'+w+'" aria-pressed="'+(w===rw)+'">'+w+'</button>';})+'</p>';
+  var has=book.some(function(b){return b[0]===rw;});
+  $("#wpop").innerHTML='<div class="w"><span lang="en">'+rw+'</span><button type="button" data-say="'+rw+'" aria-label="Play">'+icon("speaker")+'</button></div><span class="ipa">'+W[0]+'</span><span class="tr">'+tr(W[1])+'</span><span class="ex" lang="en">'+W[2]+'</span><button type="button" class="btn btn-lagoon btn-sm" id="wSave"'+(has?" disabled":"")+'><span>'+t(has?"r_saved":"r_save")+'</span><span class="dot">'+icon(has?"check":"plus")+'</span></button>';
+  $("#nbList").innerHTML=book.length?'<ul>'+book.map(function(b){return '<li>'+b[0]+'<span>'+t("r_when")+'</span></li>';}).join("")+'</ul>':'<p>'+t("r_empty")+'</p>';
+}
+function initRead(){
+  $("#rdLv").addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; rl=+b.getAttribute("data-i"); rw=Object.keys(READ[rl].w)[0]; renderRead();});
+  $("#rdBody").addEventListener("click",function(e){var b=e.target.closest(".tapw"); if(!b) return; rw=b.getAttribute("data-w"); renderRead(); speak(rw);});
+  $("#wpop").addEventListener("click",function(e){var s=e.target.closest("[data-say]"); if(s){speak(rw);return;} if(e.target.closest("#wSave")){book.unshift([rw]); if(book.length>5) book.pop(); renderRead();}});
+}
+
+/* ===== Helper + Telegram ===== */
+var ai=0, tg=0;
+function renderHelper(){
+  $("#askQ").innerHTML=ASK.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===ai)+'">'+tr(x.q)+'</button>';}).join("");
+  $("#askA").innerHTML=tr(ASK[ai].a);
+  $("#tgCmd").innerHTML=TG.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===tg)+'">'+x.c+'</button>';}).join("");
+  $("#tgChat").innerHTML='<div class="u">'+TG[tg].c+'</div><div class="b">'+tr(TG[tg].a)+'</div>';
+}
+function initHelper(){
+  $("#askQ").addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; ai=+b.getAttribute("data-i"); renderHelper();});
+  $("#tgCmd").addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; tg=+b.getAttribute("data-i"); renderHelper();});
+}
+
+/* ===== Nav: joriy bo'lim ===== */
+function initSpy(){
+  if(!window.IntersectionObserver) return;
+  var links={}; $$(".nav-links a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){links[en.target.id].classList.toggle("on",en.isIntersecting);});},{rootMargin:"-45% 0px -50% 0px"});
+  Object.keys(links).forEach(function(id){var s=document.getElementById(id); if(s) io.observe(s);});
+}
 
 /* ===== Demo ===== */
 var sc=0, tone=0, run=0;
@@ -1735,7 +2366,9 @@ function renderMoti(){
   $("#mins").innerHTML=[5,10,15,20,30].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(m===dmin)+'">'+m+' '+t("min")+'</button>';}).join("");
   var hours=Math.round(dmin*365/60), chats=Math.round(dmin*365/10), words=Math.round(dmin*365*.6);
   $("#calcOut").innerHTML='<div><b>'+fmt(hours)+'</b><span>'+t("o_hours")+'</span></div><div><b>'+fmt(chats)+'</b><span>'+t("o_chats")+'</span></div><div><b>'+fmt(words)+'</b><span>'+t("o_words")+'</span></div>';
-  $("#lb").innerHTML=LEAGUE.map(function(p,i){var me=p.n==="you"; return '<li class="'+(me?"you":"")+'"><span class="n">'+(i+1)+'</span><span class="a" style="background:'+p.c+'">'+(me?"★":p.n.charAt(0))+'</span><span>'+(me?t("you_lb"):p.n)+'</span><span class="p">'+fmt(p.x)+' XP</span></li>';}).join("");
+  // namuna: 26 hafta, hafta sayin faolroq
+  var hm="",x=7; for(var w=0;w<26;w++) for(var k=0;k<7;k++){ x=(x*73+41)%997; var v=k===6?0:Math.min(4,Math.floor((x/997)*(1.6+w*.16))); hm+='<i'+(v?' class="h'+v+'"':'')+'></i>'; }
+  $("#heat").innerHTML=hm;
   $("#badges").innerHTML=BADGES.map(function(b){return '<div class="badge'+(b.lock?" lock":"")+'"><div class="m">'+bird(b.b)+'</div>'+tr(b.n)+'</div>';}).join("");
 }
 
@@ -1824,12 +2457,11 @@ function initIntro(){
 
 /* ===== Render all (language change) ===== */
 function renderAll(){
-  applyStatic(); renderPain(); renderFBars(); renderDemoCtrls(); renderPeer(); renderLevels();
+  applyStatic(); renderPain(); renderTour(false); renderPins(); renderFolk(false); renderGames(); renderEssay(); renderRead(); renderHelper(); renderDemoCtrls(); renderPeer(); renderLevels();
   renderWords(); renderMoti(); renderAud(false); renderCmp(); renderPlans(); renderFaq();
   renderQuiz();
   hydrateIcons(); syncThemeUI();
   $$(".to-app").forEach(function(a){ if(!a._b){a._b=1;a.addEventListener("click",appClick);} });
-  var fb=$("#fBars"); if(fb && fb._in) fb.classList.add("in");
 }
 
 /* ===== Events ===== */
@@ -1866,10 +2498,9 @@ var lvAuto=true;
 function autoLevels(){ if(REDUCED) return; setInterval(function(){ if(!lvAuto) return; var el=$("#lvChips"); var r=el.getBoundingClientRect(); if(r.top>innerHeight||r.bottom<0) return; lv=(lv+1)%LEVELS.length; renderLevels(); },3600); }
 
 function reveal(){
-  if(!window.IntersectionObserver){ $$(".rv").forEach(function(e){e.classList.add("in");}); $("#fBars").classList.add("in"); return; }
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); if(en.target.id==="fBars") en.target._in=1; io.unobserve(en.target);} });},{threshold:.12});
+  if(!window.IntersectionObserver){ $$(".rv").forEach(function(e){e.classList.add("in");}); return; }
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });},{threshold:.12});
   $$(".rv").forEach(function(e){ var r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add("in"); else io.observe(e); });
-  io.observe($("#fBars"));
 }
 
 /* ===== Boot ===== */
@@ -1881,7 +2512,13 @@ initTheme();
 initHero();
 initIntro();
 initGlobe();
-tickMini();
+initTour();
+initWorld();
+initRush();
+initEssay();
+initRead();
+initHelper();
+initSpy();
 autoLevels();
 reveal();
 // start the demo when it scrolls into view

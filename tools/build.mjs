@@ -10,7 +10,7 @@ import { TOPICS, GUIDE_LABELS } from "./topics.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://kakaduenglish.uz";
-const LASTMOD = "2026-11-13";
+const LASTMOD = "2026-12-26";
 const GSC = '<meta name="google-site-verification" content="yDbpE8b2NKL7N6SnoGI1_rDbVHd7smA4ui9PysfAonc">';
 const tpl = readFileSync(join(ROOT, "src/template.html"), "utf8");
 
@@ -21,6 +21,7 @@ function grab(start, end) {
   return tpl.slice(i + start.length - 1, j + 1);
 }
 const T = new Function("return " + grab("var T={", "};\nfunction t(k)"))();
+const TOUR = new Function("return " + grab("var TOUR=[", "];\n\n/* ===== World data"))(); // platforma bo‘limlari
 const FAQ = new Function("return " + grab("var FAQ=[", "];\n\n/* ===== Helpers"))();
 
 const LANGS = ["uz", "ru", "en"];
@@ -33,7 +34,7 @@ const BRAND_KW = ["kakadu", "kakadu english", "kakaduenglish", "kakaduenglish.uz
 const META = {
   uz: {
     title: "Kakadu English — ingliz tili onlayn | AI ustoz, IELTS va Speaking kursi",
-    desc: "Ingliz tilini onlayn va bepul boshlang: Kakadu English AI ustozi o‘zbek tilida tushuntiradi, har kuni speaking mashq qildiradi, IELTS va CEFR ga tayyorlaydi. A1 dan C1 gacha, telefon yoki kompyuterda.",
+    desc: "Ingliz tilini onlayn va bepul boshlang: AI ustoz bilan ovozli suhbat, jonli sheriklar, IELTS mock va Writing tekshiruvi, 300 ta maqola, o‘yinlar va 3D shahar. O‘zbek tilida tushuntiradi.",
     ogAlt: "Kakadu English — Ingliz tilida erkin gapir",
     keywords: [
       ...BRAND_KW,
@@ -50,7 +51,7 @@ const META = {
   },
   ru: {
     title: "Kakadu English — английский онлайн | AI-репетитор, IELTS и разговорный",
-    desc: "Английский онлайн с AI-репетитором: ежедневная разговорная практика, подготовка к IELTS и CEFR, объяснения на русском и узбекском. Уровни A1–C1. Начните бесплатно.",
+    desc: "Английский онлайн с AI-репетитором: голосовые разговоры, живые собеседники, мок IELTS и проверка Writing, 300 статей, игры и 3D-город. Объяснения на русском. Бесплатно.",
     ogAlt: "Kakadu English — Говори по-английски свободно",
     keywords: [
       ...BRAND_KW,
@@ -64,7 +65,7 @@ const META = {
   },
   en: {
     title: "Kakadu English — Learn English Online with an AI Tutor | IELTS & Speaking",
-    desc: "Learn English online with Kakadu’s AI tutor: daily speaking practice, IELTS and CEFR prep, explanations in Uzbek and Russian. Levels A1–C1. Start for free.",
+    desc: "Learn English with an AI voice tutor, live partners, IELTS mocks and a Writing checker, 300 articles, games and a 3D city. Explained in Uzbek and Russian. Start free.",
     ogAlt: "Kakadu English — Speak English freely",
     keywords: [
       ...BRAND_KW,
@@ -150,7 +151,7 @@ function homeHead(L) {
       {
         "@type": "WebApplication", "@id": SITE + "/#app", name: "Kakadu English", url: SITE + "/",
         applicationCategory: "EducationalApplication", operatingSystem: "Web, iOS, Android", inLanguage: ["uz", "ru", "en"], description: m.desc,
-        featureList: ["f1t", "f2t", "f3t", "f4t", "f5t", "f6t", "f7t", "f8t", "f9t", "f10t", "f11t"].map((k) => T[k][i]),
+        featureList: TOUR.flatMap((s) => s.f.map((f) => f[0][i])),
         offers: { "@type": "Offer", price: "0", priceCurrency: "UZS", name: "Start" }, publisher: { "@id": SITE + "/#org" }
       },
       {
@@ -182,6 +183,8 @@ function homePage(L) {
   h = h.replace("{{KW}}", META[L].kw.map((k) => `<li>${esc(k)}</li>`).join(""));
   h = h.replace("{{GUIDES}}", TOPICS.map((tp) => `<li><a href="${topicPath(tp, L)}">${esc(tp[L].h1.split(":")[0])}<span aria-hidden="true">→</span></a></li>`).join(""));
   h = h.replace("{{GUIDES_FOOT}}", TOPICS.map((tp) => `<a href="${topicPath(tp, L)}">${esc(tp[L].h1.split(":")[0])}</a>`).join(""));
+  h = h.replace('id="tourPanel" role="tabpanel" tabindex="-1">{{TOUR}}', () => 'id="tourPanel" role="tabpanel" tabindex="-1">' + TOUR.map((s) =>
+    `<div class="tour-block"><h3>${esc(s.n[i])}: ${esc(s.h[i])}</h3><ul class="tl">${s.f.map((f) => `<li><b>${esc(f[0][i])}</b><span>${esc(f[1][i])}</span></li>`).join("")}</ul></div>`).join(""));
   h = h.replace('<div id="faqList"></div>', '<div id="faqList">' + FAQ.map((f, n) =>
     `<details${n === 0 ? " open" : ""}><summary>${esc(f.q[i])}<span class="pl"></span></summary><p>${esc(f.a[i])}</p></details>`).join("") + "</div>");
   if (/\{\{[A-Z_]+\}\}/.test(h)) throw new Error("unreplaced placeholder in " + L);
@@ -315,8 +318,8 @@ writeFileSync(join(ROOT, "llms.txt"), `# Kakadu English
 
 > Kakadu English (kakaduenglish.uz) — O‘zbekistondagi o‘quvchilar uchun ingliz tilini onlayn o‘rganish platformasi. AI ustoz ovozli suhbat qiladi, xatolarni tuzatadi va o‘zbek yoki rus tilida tushuntiradi. Kakadu English is an online English-learning platform for learners in Uzbekistan with an AI voice tutor that explains in Uzbek and Russian.
 
-- Yo‘nalishlar: AI bilan ovozli suhbat, 10 daqiqalik jonli suhbatlar, shaxsiy o‘quv yo‘li, lug‘at, grammatika, listening va reading, writing (AI tahlili), speaking tahlili, IELTS va CEFR (Multilevel) tayyorgarligi, gamifikatsiya, progress monitoring.
-- Darajalar: A1 dan C1 gacha. Tillar: o‘zbek, rus, ingliz. Bepul tarif mavjud.
+${TOUR.map((s) => `- ${s.n[0]}: ${s.f.map((f) => f[0][0]).join(", ")}.`).join("\n")}
+- Darajalar: A0 dan C1 gacha. Tillar: o‘zbek, rus, ingliz. Bepul tarif mavjud.
 
 ## Sahifalar
 - [O‘zbekcha](${SITE}/)
